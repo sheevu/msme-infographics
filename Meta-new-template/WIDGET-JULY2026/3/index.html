@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudarshan AI Labs | Live Telemetry V3</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #030308; color: #F8FAFC; overflow-x: hidden; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+.chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+@media (min-width: 768px) { .chart-container { height: 400px; } }
+.glass-card { background: rgba(10, 15, 30, 0.6); backdrop-filter: blur(20px); border: 1px solid rgba(0, 240, 255, 0.15); border-radius: 1.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.9), inset 0 0 20px rgba(0, 240, 255, 0.05); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease; }
+.glass-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,1), inset 0 0 30px rgba(255, 0, 127, 0.15); border-color: rgba(255, 0, 127, 0.4); }
+.text-gradient { background: linear-gradient(to right, #00F0FF, #FF007F, #FFB300, #00F0FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 300% auto; animation: shine 6s linear infinite; }
+@keyframes shine { to { background-position: 300% center; } }
+.shape-circle { width: 10px; height: 10px; border-radius: 50%; display: inline-block; box-shadow: 0 0 12px currentColor; }
+.shape-pulse { animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.8); } 70% { box-shadow: 0 0 0 15px rgba(0, 240, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); } }
+.live-indicator { width: 8px; height: 8px; background-color: #FF007F; border-radius: 50%; display: inline-block; animation: blink 0.8s infinite alternate; box-shadow: 0 0 10px #FF007F; }
+@keyframes blink { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0.4; transform: scale(0.8); } }
+.bg-grid { background-image: linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px); background-size: 50px 50px; }
+.ticker-wrap { width: 100%; overflow: hidden; background-color: rgba(0,0,0,0.5); border-bottom: 1px solid rgba(0, 240, 255, 0.2); padding: 5px 0; }
+.ticker { display: inline-block; white-space: nowrap; animation: ticker-scroll 30s linear infinite; }
+@keyframes ticker-scroll { 0% { transform: translate3d(100%, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+.terminal-container { background-color: #020205; border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 0.5rem; padding: 1rem; height: 350px; overflow-y: hidden; position: relative; }
+.terminal-container::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 50px; background: linear-gradient(transparent, #020205); }
+.terminal-line { margin-bottom: 0.5rem; font-size: 0.85rem; color: #00F0FF; opacity: 0; animation: fade-in-up 0.3s forwards; }
+@keyframes fade-in-up { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+.glow-box { position: absolute; border-radius: 50%; filter: blur(120px); z-index: -1; opacity: 0.15; animation: float-glow 10s ease-in-out infinite alternate; }
+@keyframes float-glow { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(30px, -30px) scale(1.1); } }
+.stat-box { border-left: 3px solid transparent; transition: border-color 0.3s; }
+.stat-box:hover { border-left-color: #00F0FF; background: linear-gradient(90deg, rgba(0, 240, 255, 0.05) 0%, transparent 100%); }
+</style>
+</head>
+<body class="antialiased scroll-smooth bg-grid">
+<div class="fixed top-0 w-full z-50">
+<div class="h-1 bg-gradient-to-r from-[#00F0FF] via-[#FF007F] to-[#FFB300]"></div>
+<div class="ticker-wrap font-mono text-xs text-[#00F0FF]">
+<div class="ticker">
+SYS_LOG: LUCKNOW NODE ACTIVE | DPIIT REGISTRATIONS +420 TODAY | KIRANA SAATHI INFERENCE LATENCY 42MS | NEW AGENT DEPLOYED: KANOON GPT | SECTION 3(K) VECTORS OPTIMIZED | 91% OFFLINE MARKET PENETRATION INITIATED...
+</div>
+</div>
+</div>
+<nav class="fixed top-6 w-full z-40 bg-[#030308]/90 backdrop-blur-md py-4 px-6 flex justify-between items-center border-b border-white/5">
+<div class="text-2xl font-extrabold tracking-tighter flex items-center gap-4">
+<span class="text-white">SUDARSHAN <span class="text-[#00F0FF]">AI</span></span>
+<div class="hidden sm:flex items-center gap-2 text-xs font-mono text-[#00F0FF] bg-[#00F0FF]/10 px-3 py-1.5 rounded-full border border-[#00F0FF]/30 shadow-[0_0_10px_rgba(0,240,255,0.2)]">
+<span class="live-indicator"></span> LUCKNOW HQ: ONLINE
+</div>
+</div>
+<div class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide">
+<a href="#conversion" class="text-slate-400 hover:text-[#00F0FF] transition-colors">Market</a>
+<a href="#nlp-engine" class="text-slate-400 hover:text-[#FF007F] transition-colors">Neural OS</a>
+<a href="#compliance" class="text-slate-400 hover:text-[#FFB300] transition-colors">DPIIT Govt</a>
+<a href="#ecosystem" class="text-slate-400 hover:text-white transition-colors">Ecosystem</a>
+</div>
+</nav>
+<main class="pt-36 pb-20 px-4 md:px-8 max-w-7xl mx-auto space-y-20 relative">
+<div class="glow-box bg-[#2D00F7] w-[600px] h-[600px] top-0 left-10"></div>
+<div class="glow-box bg-[#FF007F] w-[500px] h-[500px] top-[40%] right-0" style="animation-delay: -5s;"></div>
+<header class="text-center py-12">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-bold mb-8 uppercase tracking-widest backdrop-blur-sm">
+System Status: Autonomous Mode Engaged
+</div>
+<h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight tracking-tight drop-shadow-2xl">
+Bharat's <span class="text-gradient">MSME Engine</span>
+</h1>
+<p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto font-light leading-relaxed">
+Live command center for Nava-Netra Neural. Monitoring ₹89 Kirana SaaS adoption velocity, Awadhi/Bhojpuri NLP latency, and automated government compliance integrations.
+</p>
+</header>
+<section id="conversion" class="glass-card p-6 md:p-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00F0FF]/10 border border-[#00F0FF]/30 text-[#00F0FF] text-xs font-bold mb-6 font-mono">
+<span class="shape-circle shape-pulse text-[#00F0FF]"></span> AUTONOMOUS TRACKING
+</div>
+<h2 class="text-3xl md:text-4xl font-bold mb-4">Offline to Online <span class="text-[#00F0FF]">Velocity</span></h2>
+<p class="text-slate-300 mb-8 leading-relaxed font-light text-sm md:text-base">
+Bridging the 91% offline gap. This real-time simulation tracks the conversion of traditional Kiranas into our WhatsApp-native CRM ecosystem across Tier 2 and Tier 3 cities.
+</p>
+<div class="space-y-3 font-mono">
+<div class="stat-box p-4 rounded-lg bg-black/40 border border-white/5 flex justify-between items-center cursor-pointer">
+<span class="text-slate-400 text-xs uppercase tracking-wider">Total Addressable MSMEs</span>
+<span class="text-xl font-bold text-white">60,000,000</span>
+</div>
+<div class="stat-box p-4 rounded-lg bg-black/40 border border-[#00F0FF]/30 flex justify-between items-center cursor-pointer shadow-[inset_0_0_15px_rgba(0,240,255,0.05)]">
+<span class="text-[#00F0FF] text-xs uppercase tracking-wider font-bold">Live Active Nodes</span>
+<span id="liveUserCount" class="text-2xl font-bold text-[#00F0FF]">1,204,500</span>
+</div>
+<div class="stat-box p-4 rounded-lg bg-black/40 border border-white/5 flex justify-between items-center cursor-pointer">
+<span class="text-slate-400 text-xs uppercase tracking-wider">Current SaaS MRR (₹89/mo)</span>
+<span id="liveMrr" class="text-xl font-bold text-[#FFB300]">₹107,200,500</span>
+</div>
+</div>
+</div>
+<div class="chart-container">
+<canvas id="marketVelocityChart"></canvas>
+</div>
+</div>
+</section>
+<section id="nlp-engine" class="glass-card p-6 md:p-10 border-l-4 border-[#FF007F]">
+<div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF007F]/10 border border-[#FF007F]/30 text-[#FF007F] text-xs font-bold mb-4 font-mono">
+<span class="live-indicator"></span> NLP INFERENCE ACTIVE
+</div>
+<h2 class="text-3xl font-bold">Neural Voice & Text Tokenizer</h2>
+<p class="mt-4 text-slate-400 font-light text-sm md:text-base">
+Tracking the "Invisible UI". MSMEs interact via WhatsApp using natural regional dialects. This module maps real-time query translation into SQL/CRM commands, maintaining sub-50ms latency for Awadhi and Bhojpuri.
+</p>
+</div>
+<div class="text-right">
+<div class="text-xs text-slate-500 uppercase tracking-widest mb-1">Avg Global Latency</div>
+<div id="avgLatencyText" class="text-3xl font-bold text-[#FF007F] font-mono">41ms</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="terminal-container font-mono shadow-[inset_0_0_20px_rgba(0,240,255,0.05)]" id="terminalFeed">
+</div>
+<div class="chart-container" style="height: 350px;">
+<canvas id="nlpLatencyChart"></canvas>
+</div>
+</div>
+</section>
+<section id="compliance" class="glass-card p-6 md:p-10 border-r-4 border-[#FFB300]">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="order-2 md:order-1 chart-container">
+<canvas id="compliancePolarChart"></canvas>
+</div>
+<div class="order-1 md:order-2">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB300]/10 border border-[#FFB300]/30 text-[#FFB300] text-xs font-bold mb-6 font-mono">
+<span class="shape-circle bg-[#FFB300]"></span> DPIIT INTEGRATION
+</div>
+<h2 class="text-3xl md:text-4xl font-bold mb-4">Udyam Formalization <span class="text-[#FFB300]">Tracker</span></h2>
+<p class="text-slate-300 mb-6 leading-relaxed font-light text-sm md:text-base">
+Aligning with strict government mandates, Sudarshan AI provides one-click Udyam registration via WhatsApp. We track the geographical spread of informal sector businesses becoming formalized entities in UP.
+</p>
+<div class="grid grid-cols-2 gap-4 font-mono">
+<div class="bg-[#030308] border border-white/10 p-4 rounded-lg text-center">
+<div class="text-xs text-slate-500 mb-1">Lucknow Hub</div>
+<div class="text-xl font-bold text-[#00F0FF] id-lucknow-reg">84,200</div>
+</div>
+<div class="bg-[#030308] border border-white/10 p-4 rounded-lg text-center">
+<div class="text-xs text-slate-500 mb-1">Kanpur Hub</div>
+<div class="text-xl font-bold text-[#FF007F] id-kanpur-reg">62,100</div>
+</div>
+<div class="bg-[#030308] border border-white/10 p-4 rounded-lg text-center">
+<div class="text-xs text-slate-500 mb-1">Varanasi Hub</div>
+<div class="text-xl font-bold text-[#FFB300] id-varanasi-reg">45,800</div>
+</div>
+<div class="bg-[#030308] border border-white/10 p-4 rounded-lg text-center">
+<div class="text-xs text-slate-500 mb-1">Prayagraj Hub</div>
+<div class="text-xl font-bold text-[#2D00F7] id-prayag-reg">38,900</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<section id="ip-strategy" class="glass-card p-6 md:p-10 relative overflow-hidden group">
+<div class="absolute -right-10 -bottom-10 w-32 h-32 bg-[#2D00F7] rounded-full blur-[80px] opacity-40 group-hover:opacity-60 transition-opacity duration-500"></div>
+<div class="flex items-center justify-between mb-8 relative z-10">
+<div>
+<h2 class="text-2xl font-bold text-white mb-1">IP Patentability Vectors</h2>
+<div class="text-xs text-slate-400 font-mono">SECTION 3(K) EVASION ALGORITHMS</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-[#2D00F7]/20 border border-[#2D00F7] flex items-center justify-center font-bold text-[#2D00F7] shadow-[0_0_15px_rgba(45,0,247,0.4)]">IP</div>
+</div>
+<div class="chart-container h-[300px] relative z-10">
+<canvas id="ipRadarChart"></canvas>
+</div>
+</section>
+<section id="ecosystem" class="glass-card p-6 md:p-10 relative overflow-hidden group">
+<div class="absolute -left-10 -bottom-10 w-32 h-32 bg-[#00F0FF] rounded-full blur-[80px] opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
+<div class="flex items-center justify-between mb-8 relative z-10">
+<div>
+<h2 class="text-2xl font-bold text-white mb-1">Mahadev's Framework</h2>
+<div class="text-xs text-slate-400 font-mono">SECTOR AGENT READINESS VS IMPACT</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-white/5 border border-white/20 flex items-center justify-center font-bold text-white shadow-[0_0_15px_rgba(255,255,255,0.1)]">MA</div>
+</div>
+<div class="chart-container h-[300px] relative z-10">
+<canvas id="ecosystemBubbleChart"></canvas>
+</div>
+</section>
+</div>
+</main>
+<footer class="text-center py-10 border-t border-white/10 text-slate-500 text-xs font-mono bg-[#020205] relative z-10">
+<div class="flex justify-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-[#00F0FF] opacity-50"></span>
+<span class="w-2 h-2 rounded-full bg-[#FF007F] opacity-50"></span>
+<span class="w-2 h-2 rounded-full bg-[#FFB300] opacity-50"></span>
+<span class="w-2 h-2 rounded-full bg-[#2D00F7] opacity-50"></span>
+</div>
+<p>SUDARSHAN AI LABS | LUCKNOW HQ | STRICTLY CONFIDENTIAL TELEMETRY</p>
+<p class="mt-2 opacity-60">Architecting scalable AI infrastructure for 60M+ MSMEs.</p>
+</footer>
+<script>
+const wrapLabel = (label) => {
+if (label.length <= 16) return label;
+const words = label.split(' ');
+let lines = [];
+let currentLine = '';
+words.forEach(word => {
+if ((currentLine + word).length > 16) {
+if (currentLine) lines.push(currentLine.trim());
+currentLine = word + ' ';
+} else {
+currentLine += word + ' ';
+}
+});
+if (currentLine) lines.push(currentLine.trim());
+return lines;
+};
+const globalTooltipConfig = {
+tooltip: {
+backgroundColor: 'rgba(3, 3, 8, 0.95)',
+titleColor: '#ffffff',
+bodyColor: '#cbd5e1',
+borderColor: 'rgba(0, 240, 255, 0.4)',
+borderWidth: 1,
+padding: 14,
+cornerRadius: 8,
+displayColors: true,
+titleFont: { size: 14, family: 'Inter', weight: 'bold' },
+bodyFont: { size: 13, family: 'Inter', weight: 'normal' },
+callbacks: {
+title: function(tooltipItems) {
+const item = tooltipItems[0];
+let label = item.chart.data.labels ? item.chart.data.labels[item.dataIndex] : '';
+if (Array.isArray(label)) return label.join(' ');
+return label || item.dataset.label;
+}
+}
+},
+legend: { labels: { color: '#94a3b8', font: { family: 'Inter', size: 11, weight: '600' }, usePointStyle: true, boxWidth: 8 } }
+};
+Chart.defaults.color = '#64748b';
+Chart.defaults.font.family = 'Inter';
+Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.05)';
+const marketVelCtx = document.getElementById('marketVelocityChart').getContext('2d');
+const marketVelocityChart = new Chart(marketVelCtx, {
+type: 'doughnut',
+data: {
+labels: ['Target Offline MSMEs', 'Active on Sudarshan'].map(wrapLabel),
+datasets: [{
+data: [93, 7],
+backgroundColor: ['rgba(255, 0, 127, 0.15)', '#00F0FF'],
+borderColor: ['rgba(255, 0, 127, 0.5)', '#00F0FF'],
+borderWidth: 2,
+hoverOffset: 10,
+borderRadius: 4
+}]
+},
+options: {
+maintainAspectRatio: false,
+cutout: '80%',
+rotation: -90,
+circumference: 180,
+animation: { animateScale: true, animateRotate: true, duration: 800 },
+plugins: {
+...globalTooltipConfig,
+legend: { position: 'bottom' }
+}
+}
+});
+const nlpLatCtx = document.getElementById('nlpLatencyChart').getContext('2d');
+const nlpLatencyChart = new Chart(nlpLatCtx, {
+type: 'line',
+data: {
+labels: ['T-10', 'T-9', 'T-8', 'T-7', 'T-6', 'T-5', 'T-4', 'T-3', 'T-2', 'T-1', 'Now'],
+datasets: [
+{
+label: 'Awadhi Processing (ms)',
+data: [42, 45, 41, 48, 40, 42, 44, 41, 39, 42, 41],
+borderColor: '#00F0FF',
+backgroundColor: 'rgba(0, 240, 255, 0.1)',
+borderWidth: 2,
+pointBackgroundColor: '#030308',
+pointBorderColor: '#00F0FF',
+pointRadius: 4,
+fill: true,
+tension: 0.4
+},
+{
+label: 'Bhojpuri Processing (ms)',
+data: [48, 50, 47, 52, 45, 48, 49, 46, 44, 47, 46],
+borderColor: '#FFB300',
+backgroundColor: 'rgba(255, 179, 0, 0.1)',
+borderWidth: 2,
+pointBackgroundColor: '#030308',
+pointBorderColor: '#FFB300',
+pointRadius: 4,
+fill: true,
+tension: 0.4
+}
+]
+},
+options: {
+maintainAspectRatio: false,
+scales: {
+y: { beginAtZero: false, min: 20, max: 80, grid: { color: 'rgba(255,255,255,0.05)' }, title: { display: true, text: 'Latency (ms)', color: '#94a3b8' } },
+x: { grid: { display: false } }
+},
+animation: { duration: 400, easing: 'linear' },
+plugins: globalTooltipConfig
+}
+});
+const compPolarCtx = document.getElementById('compliancePolarChart').getContext('2d');
+const compliancePolarChart = new Chart(compPolarCtx, {
+type: 'polarArea',
+data: {
+labels: ['Lucknow Hub', 'Kanpur Hub', 'Varanasi Hub', 'Prayagraj Hub', 'Gorakhpur Hub'].map(wrapLabel),
+datasets: [{
+data: [84, 62, 45, 38, 25],
+backgroundColor: [
+'rgba(0, 240, 255, 0.6)',
+'rgba(255, 0, 127, 0.6)',
+'rgba(255, 179, 0, 0.6)',
+'rgba(45, 0, 247, 0.6)',
+'rgba(255, 255, 255, 0.4)'
+],
+borderColor: '#030308',
+borderWidth: 2
+}]
+},
+options: {
+maintainAspectRatio: false,
+scales: {
+r: {
+ticks: { display: false },
+grid: { color: 'rgba(255,255,255,0.1)' },
+angleLines: { color: 'rgba(255,255,255,0.1)' }
+}
+},
+animation: { animateRotate: true, animateScale: true },
+plugins: globalTooltipConfig
+}
+});
+const ipRadarCtx = document.getElementById('ipRadarChart').getContext('2d');
+const ipRadarChart = new Chart(ipRadarCtx, {
+type: 'radar',
+data: {
+labels: ['Generic SaaS UI', 'Brand Trademark', 'CRM Wrappers', 'Offline Data Packet Sync', 'Awadhi NLP Tokenizer'].map(wrapLabel),
+datasets: [{
+label: 'Grant Probability (%)',
+data: [10, 25, 5, 88, 96],
+backgroundColor: 'rgba(45, 0, 247, 0.2)',
+borderColor: '#2D00F7',
+pointBackgroundColor: '#FF007F',
+pointBorderColor: '#030308',
+pointRadius: 5,
+pointHoverRadius: 8,
+borderWidth: 2,
+tension: 0.3
+}]
+},
+options: {
+maintainAspectRatio: false,
+scales: {
+r: {
+angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+grid: { color: 'rgba(255, 255, 255, 0.05)' },
+pointLabels: { color: '#94a3b8', font: { size: 11, family: 'Inter' } },
+ticks: { display: false, max: 100, min: 0 }
+}
+},
+plugins: {
+...globalTooltipConfig,
+legend: { display: false }
+}
+}
+});
+const ecoBubbleCtx = document.getElementById('ecosystemBubbleChart').getContext('2d');
+const ecosystemBubbleChart = new Chart(ecoBubbleCtx, {
+type: 'bubble',
+data: {
+datasets: [
+{ label: 'Kirana Kranti (Retail)', data: [{ x: 90, y: 95, r: 25 }], backgroundColor: 'rgba(255, 0, 127, 0.8)', borderColor: '#FF007F' },
+{ label: 'Kisaan Sathi (Agri)', data: [{ x: 65, y: 85, r: 20 }], backgroundColor: 'rgba(0, 240, 255, 0.8)', borderColor: '#00F0FF' },
+{ label: 'Kanoon GPT (Legal)', data: [{ x: 50, y: 70, r: 15 }], backgroundColor: 'rgba(255, 179, 0, 0.8)', borderColor: '#FFB300' },
+{ label: 'Nirbhaya GPT (Safety)', data: [{ x: 35, y: 88, r: 12 }], backgroundColor: 'rgba(45, 0, 247, 0.8)', borderColor: '#2D00F7' }
+]
+},
+options: {
+maintainAspectRatio: false,
+scales: {
+x: { title: { display: true, text: 'Tech Readiness (%)', color: '#94a3b8' }, min: 0, max: 100 },
+y: { title: { display: true, text: 'Nat. MSME Impact (%)', color: '#94a3b8' }, min: 0, max: 100 }
+},
+plugins: {
+...globalTooltipConfig,
+tooltip: {
+...globalTooltipConfig.tooltip,
+callbacks: {
+label: function(context) { return `${context.dataset.label}: Readiness ${context.raw.x}%, Impact ${context.raw.y}%`; }
+}
+}
+}
+}
+});
+const userCountEl = document.getElementById('liveUserCount');
+const mrrEl = document.getElementById('liveMrr');
+const terminalEl = document.getElementById('terminalFeed');
+const latencyTextEl = document.getElementById('avgLatencyText');
+let baseUsers = 1204500;
+const queries = [
+"RECV: 'Bhaiya, kal kitna atta bika?' -> SQL: SELECT sum(qty) FROM sales WHERE item='atta' AND date=YESTERDAY",
+"RECV: 'GST registration ka status kya hai?' -> KANOON_GPT_AGENT: QUERYING Udyam Portal...",
+"RECV: 'Chini ka rate update kar do 45 rupaye' -> CRM_UPDATE: item='chini', price=45, user_id=U892",
+"RECV: 'Dukaan band kar raha hu, report bhejo' -> REPORT_GEN: Compiling daily sales PDF via WhatsApp API",
+"RECV: 'Aaj tomato ka bhav?' -> KISAAN_SATHI_AGENT: Fetching Mandi rates for Lucknow...",
+"AUTH: New device logged via WhatsApp OTP -> Mobile: +91-98XXX-XXXXX",
+"SYNC: Offline data packet received -> Size: 4KB -> Merging with cloud DB",
+"DPIIT: Udyam API Ping -> SUCCESS -> MSME Reg Num: UDYAM-UP-50-XXXXXXX"
+];
+const colors = ['text-[#00F0FF]', 'text-[#FF007F]', 'text-[#FFB300]', 'text-white', 'text-slate-400'];
+setInterval(() => {
+let onlinePercent = marketVelocityChart.data.datasets[0].data[1];
+if(onlinePercent < 20) {
+onlinePercent += 0.05;
+marketVelocityChart.data.datasets[0].data = [100 - onlinePercent, onlinePercent];
+marketVelocityChart.update();
+}
+const newUsers = Math.floor(Math.random() * 8) + 1;
+baseUsers += newUsers;
+userCountEl.innerText = baseUsers.toLocaleString();
+mrrEl.innerText = '₹' + (baseUsers * 89).toLocaleString();
+const newAwadhi = Math.floor(Math.random() * 10) + 38;
+const newBhojpuri = Math.floor(Math.random() * 10) + 42;
+nlpLatencyChart.data.datasets[0].data.shift();
+nlpLatencyChart.data.datasets[0].data.push(newAwadhi);
+nlpLatencyChart.data.datasets[1].data.shift();
+nlpLatencyChart.data.datasets[1].data.push(newBhojpuri);
+nlpLatencyChart.update();
+latencyTextEl.innerText = Math.floor((newAwadhi + newBhojpuri) / 2) + 'ms';
+const newQuery = queries[Math.floor(Math.random() * queries.length)];
+const colorClass = colors[Math.floor(Math.random() * colors.length)];
+const time = new Date().toLocaleTimeString('en-US', { hour12: false, hour: "numeric", minute: "numeric", second: "numeric" });
+const line = document.createElement('div');
+line.className = `terminal-line ${colorClass}`;
+line.innerHTML = `[${time}] ${newQuery}`;
+terminalEl.prepend(line);
+if(terminalEl.children.length > 15) {
+terminalEl.removeChild(terminalEl.lastChild);
+}
+if(Math.random() > 0.7) {
+const hubIdx = Math.floor(Math.random() * 5);
+compliancePolarChart.data.datasets[0].data[hubIdx] += (Math.random() * 0.5);
+compliancePolarChart.update();
+}
+ipRadarChart.data.datasets[0].data[3] += (Math.random() - 0.5) * 1.5;
+ipRadarChart.data.datasets[0].data[4] += (Math.random() - 0.5) * 1;
+if(ipRadarChart.data.datasets[0].data[3] > 100) ipRadarChart.data.datasets[0].data[3] = 100;
+if(ipRadarChart.data.datasets[0].data[4] > 100) ipRadarChart.data.datasets[0].data[4] = 100;
+ipRadarChart.update();
+ecosystemBubbleChart.data.datasets.forEach((dataset) => {
+dataset.data[0].x = Math.min(100, Math.max(10, dataset.data[0].x + (Math.random() - 0.5) * 0.8));
+dataset.data[0].y = Math.min(100, Math.max(10, dataset.data[0].y + (Math.random() - 0.5) * 0.5));
+});
+ecosystemBubbleChart.update();
+}, 2500);
+</script>
+</body>
+</html>

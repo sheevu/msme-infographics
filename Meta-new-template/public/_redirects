@@ -1,0 +1,3 @@
+# Cloudflare Pages / Assets redirect rules
+/home    /index.html   200
+/newspaper /index.html 200

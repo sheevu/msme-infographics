@@ -1,0 +1,125 @@
+PLACEHOLDER
+
+
+<!-- Sudarshan AI Labs 10-Second Pricing Popup Modal -->
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<style>
+  #sal-popup-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: rgba(5, 2, 12, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    padding: 16px;
+    font-family: 'Inter', sans-serif;
+  }
+  #sal-popup-backdrop.sal-show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #sal-popup-modal {
+    position: relative;
+    max-width: 1000px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #080314;
+    border: 1px solid rgba(192, 132, 252, 0.35);
+    border-radius: 24px;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.9), 0 0 50px rgba(108, 99, 255, 0.25);
+    padding: 28px 20px;
+    color: #fff;
+  }
+  .sal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.2s ease;
+  }
+  .sal-close-btn:hover {
+    background: rgba(239, 68, 68, 0.8);
+    transform: scale(1.08);
+  }
+  .sal-gradient-heading {
+    background: linear-gradient(90deg, #c084fc, #60a5fa, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sal-glowing-card {
+    background: rgba(20, 15, 35, 0.85);
+    border: 1px solid rgba(192, 132, 252, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+  }
+</style>
+
+<div id="sal-popup-backdrop" onclick="if(event.target===this)closeSalPopup()">
+  <div id="sal-popup-modal">
+    <button class="sal-close-btn" onclick="closeSalPopup()" title="Close">&times;</button>
+    <div style="text-align: center; margin-bottom: 20px;">
+      <h2 style="font-size: 28px; font-weight: 900;" class="sal-gradient-heading">Vyapaar ka AI Yug — Sudarshan AI Labs</h2>
+      <p style="color: #94a3b8; font-size: 14px; margin-top: 6px;">Choose the perfect business plan for your growth journey</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+      <!-- Starter Plan -->
+      <div class="sal-glowing-card">
+        <h3 style="font-size: 20px; font-weight: 800; color: #c084fc; margin-bottom: 6px;">🌱 Starter Dukaan</h3>
+        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px;">One page mobile site, Google My Business, WhatsApp Store</p>
+        <div style="font-size: 32px; font-weight: 900; color: #fff; margin-bottom: 16px;">₹89 <span style="font-size: 14px; color: #94a3b8;">/mo</span></div>
+        <a href="https://wa.me/919119993389?text=Interested%20in%20Starter%20Pack%2089" target="_blank" style="display: block; width: 100%; text-align: center; padding: 12px; background: linear-gradient(90deg, #8e2de2, #4a00e0); color: #fff; font-weight: bold; border-radius: 8px; text-decoration: none; text-transform: uppercase; font-size: 12px;">Get Starter Pack</a>
+      </div>
+      <!-- Growth Accelerator -->
+      <div class="sal-glowing-card" style="border-color: #6366f1;">
+        <div style="background: #6366f1; color: #fff; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px;">MOST POPULAR</div>
+        <h3 style="font-size: 20px; font-weight: 800; color: #60a5fa; margin-bottom: 6px;">🚀 Growth Accelerator</h3>
+        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px;">Full AI stack, VyapaarFlow WhatsApp Bot, SEO & Social Pack</p>
+        <div style="font-size: 32px; font-weight: 900; color: #fff; margin-bottom: 16px;">₹3,499 <span style="font-size: 14px; color: #94a3b8;">/mo</span></div>
+        <a href="https://wa.me/919119993389?text=Interested%20in%20Growth%20Accelerator%203499" target="_blank" style="display: block; width: 100%; text-align: center; padding: 12px; background: linear-gradient(90deg, #00c6ff, #0072ff); color: #fff; font-weight: bold; border-radius: 8px; text-decoration: none; text-transform: uppercase; font-size: 12px;">Start Growth Pack</a>
+      </div>
+      <!-- Market Domination -->
+      <div class="sal-glowing-card" style="border-color: #facc15;">
+        <h3 style="font-size: 20px; font-weight: 800; color: #facc15; margin-bottom: 6px;">🔥 Market Domination</h3>
+        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px;">Custom AI Tool Dev, Netra CRM, Dedicated Account Manager</p>
+        <div style="font-size: 32px; font-weight: 900; color: #fff; margin-bottom: 16px;">₹9,999 <span style="font-size: 14px; color: #94a3b8;">/mo</span></div>
+        <a href="https://wa.me/919119993389?text=Interested%20in%20Market%20Domination" target="_blank" style="display: block; width: 100%; text-align: center; padding: 12px; background: linear-gradient(90deg, #ff0080, #ff8c00); color: #fff; font-weight: bold; border-radius: 8px; text-decoration: none; text-transform: uppercase; font-size: 12px;">Dominate Market</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showSalPopup() {
+    var el = document.getElementById('sal-popup-backdrop');
+    if (el) el.classList.add('sal-show');
+  }
+  function closeSalPopup() {
+    var el = document.getElementById('sal-popup-backdrop');
+    if (el) el.classList.remove('sal-show');
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeSalPopup();
+  });
+  setTimeout(showSalPopup, 10000);
+</script>

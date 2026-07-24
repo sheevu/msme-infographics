@@ -1,0 +1,30 @@
+{
+  "name": "bharat-growth-times",
+  "version": "1.0.0",
+  "description": "The Bharat Growth Times - Sudarshan AI Labs Lucknow Edition Newspaper Web Application deployed on Cloudflare",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "start": "wrangler dev",
+    "build": "node scripts/build.js",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler preview",
+    "types": "wrangler types"
+  },
+  "keywords": [
+    "cloudflare",
+    "cloudflare-workers",
+    "cloudflare-pages",
+    "wrangler",
+    "react",
+    "sudarshan-ai-labs",
+    "msme"
+  ],
+  "author": "Sudarshan AI Labs",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241230.0",
+    "wrangler": "^3.107.0"
+  }
+}

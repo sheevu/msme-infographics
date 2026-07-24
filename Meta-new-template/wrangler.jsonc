@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "bharat-growth-times",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "SITE_TITLE": "The Bharat Growth Times - Sudarshan AI Labs",
+    "DEFAULT_CITY": "Lucknow"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
