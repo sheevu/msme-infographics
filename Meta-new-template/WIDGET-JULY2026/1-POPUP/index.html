@@ -3,24 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sudarshan AI Labs - Pricing Plans</title>
+  <title>Sudarshan AI Labs - Pricing Plans & Offers Popup</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Swiper.js CSS -->
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/swiper/swiper-bundle.min.css"
-  />
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
 
   <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
   <style>
     body {
@@ -28,6 +22,7 @@
       background-color: #05020c;
       overflow-x: hidden;
     }
+    .font-mono2 { font-family: 'JetBrains Mono', monospace; }
 
     /* Starfield background */
     .starfield {
@@ -43,20 +38,6 @@
           transparent 2px,
           #fff 2px,
           #fff 3px
-        ),
-        repeating-radial-gradient(
-          circle at 100px 50px,
-          transparent,
-          transparent 1px,
-          #fff 1px,
-          #fff 2px
-        ),
-        repeating-radial-gradient(
-          circle at 200px 150px,
-          transparent,
-          transparent 2px,
-          #fff 2px,
-          #fff 3px
         );
       background-size: 400px 400px;
       opacity: 0.1;
@@ -64,863 +45,130 @@
     }
 
     @keyframes move-stars {
-      0% {
-        background-position: 0 0;
-      }
-      100% {
-        background-position: 400px 400px;
-      }
+      0% { background-position: 0 0; }
+      100% { background-position: 400px 400px; }
     }
 
     .gradient-text {
       background: linear-gradient(90deg, #c084fc, #60a5fa, #facc15);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-fill-color: transparent;
-      background-size: 200% auto;
-      animation: gradient-heading 8s linear infinite;
-    }
-
-    @keyframes gradient-heading {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
     }
 
     .glowing-card {
       position: relative;
-      background: rgba(20, 15, 35, 0.75);
+      background: rgba(20, 15, 35, 0.85);
       backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border-radius: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-      z-index: 10;
-    }
-
-    .glowing-card::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      background: linear-gradient(
-        135deg,
-        rgba(192, 132, 252, 0.2),
-        rgba(99, 102, 241, 0.1)
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      z-index: -1;
-      opacity: 0;
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-
-    /* Swiper core */
-    .swiper-container {
-      width: 100%;
-      padding-top: 40px;
-      padding-bottom: 40px;
-    }
-
-    .swiper-slide {
-      width: 320px; /* more compact */
-      max-width: 100%;
-      height: auto;
-      transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
-        opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-
-    .swiper-slide:not(.swiper-slide-active) {
-      transform: scale(0.92);
-      opacity: 0.6;
-    }
-
-    .swiper-slide-active .glowing-card {
-      box-shadow: 0 20px 50px rgba(99, 102, 241, 0.35);
-      animation: float-card 6s ease-in-out infinite,
-                 glow-card 4.5s ease-in-out infinite;
-    }
-
-    .swiper-slide-active .glowing-card::before {
-      background: linear-gradient(135deg, #c084fc, #6366f1);
-      opacity: 1;
-      animation: rotate-glow 14s linear infinite;
-    }
-
-    .swiper-button-next,
-    .swiper-button-prev {
-      color: #c084fc;
-      transform: scale(0.8);
-    }
-    .swiper-button-next:hover,
-    .swiper-button-prev:hover {
-      color: #fff;
-    }
-    .swiper-pagination-bullet {
-      background: rgba(255, 255, 255, 0.5);
-      width: 10px;
-      height: 10px;
-    }
-    .swiper-pagination-bullet-active {
-      background: #c084fc;
-      width: 25px;
-      border-radius: 5px;
-    }
-
-    @keyframes gradient-flow {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
-    }
-    @keyframes pulse-shadow-purple {
-      0% {
-        box-shadow: 0 4px 15px 0 rgba(142, 45, 226, 0.3);
-      }
-      50% {
-        box-shadow: 0 8px 25px 0 rgba(142, 45, 226, 0.45);
-      }
-      100% {
-        box-shadow: 0 4px 15px 0 rgba(142, 45, 226, 0.3);
-      }
-    }
-    @keyframes pulse-shadow-blue {
-      0% {
-        box-shadow: 0 4px 15px 0 rgba(0, 114, 255, 0.3);
-      }
-      50% {
-        box-shadow: 0 8px 25px 0 rgba(0, 114, 255, 0.45);
-      }
-      100% {
-        box-shadow: 0 4px 15px 0 rgba(0, 114, 255, 0.3);
-      }
-    }
-    @keyframes pulse-shadow-pink {
-      0% {
-        box-shadow: 0 4px 15px 0 rgba(255, 0, 128, 0.3);
-      }
-      50% {
-        box-shadow: 0 8px 25px 0 rgba(255, 0, 128, 0.45);
-      }
-      100% {
-        box-shadow: 0 4px 15px 0 rgba(255, 0, 128, 0.3);
-      }
-    }
-
-    @keyframes float-card {
-      0% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-      100% { transform: translateY(0); }
-    }
-
-    @keyframes glow-card {
-      0% { box-shadow: 0 12px 40px rgba(15,23,42,.9); }
-      50% { box-shadow: 0 24px 70px rgba(129,140,248,.65); }
-      100% { box-shadow: 0 12px 40px rgba(15,23,42,.9); }
-    }
-
-    @keyframes rotate-glow {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .btn-animated {
-      background-size: 200% auto;
-      transition: all 0.4s ease-in-out;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .btn-animated:hover {
-      background-position: 100% 50%;
-      transform: translateY(-2px);
-    }
-    .btn-purple {
-      background-image: linear-gradient(
-        to right,
-        #8e2de2 0%,
-        #4a00e0 50%,
-        #8e2de2 100%
-      );
-      animation: gradient-flow 5s linear infinite,
-        pulse-shadow-purple 3s ease-in-out infinite;
-    }
-    .btn-blue {
-      background-image: linear-gradient(
-        to right,
-        #00c6ff 0%,
-        #0072ff 50%,
-        #00c6ff 100%
-      );
-      animation: gradient-flow 5s linear infinite,
-        pulse-shadow-blue 3s ease-in-out infinite;
-    }
-    .btn-pink {
-      background-image: linear-gradient(
-        to right,
-        #ff0080 0%,
-        #ff8c00 50%,
-        #ff0080 100%
-      );
-      animation: gradient-flow 5s linear infinite,
-        pulse-shadow-pink 3s ease-in-out infinite;
-    }
-
-    .btn-purple:hover {
-      box-shadow: 0 8px 30px 0 rgba(142, 45, 226, 0.5);
-    }
-    .btn-blue:hover {
-      box-shadow: 0 8px 30px 0 rgba(0, 114, 255, 0.5);
-    }
-    .btn-pink:hover {
-      box-shadow: 0 8px 30px 0 rgba(255, 0, 128, 0.5);
-    }
-
-    .feature-highlight {
-      font-weight: 800;
-      color: #ffffff;
-      margin-right: 0.25rem;
     }
   </style>
 </head>
 <body class="text-white">
-  <!-- SVG Gradient for icons -->
-  <svg width="0" height="0" style="position: absolute">
-    <defs>
-      <linearGradient id="icon-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" style="stop-color: #c084fc; stop-opacity: 1" />
-        <stop offset="100%" style="stop-color: #6366f1; stop-opacity: 1" />
-      </linearGradient>
-    </defs>
-  </svg>
+
+  <!-- TOP NAV BAR FOR DIRECT PREVIEW -->
+  <nav class="bg-black/80 backdrop-blur-md border-b border-purple-900/40 sticky top-0 z-50 px-6 py-3 flex justify-between items-center font-mono2 text-xs">
+    <a href="../index.html" class="font-bold text-lg text-purple-400">SUDARSHAN AI LABS</a>
+    <div class="flex gap-4">
+      <a href="../index.html" class="hover:text-purple-300">🗞️ Newspaper</a>
+      <a href="../vyapaarflow.html" class="hover:text-purple-300">⚡ VyapaarFlow AI</a>
+      <a href="../telemetry.html" class="hover:text-purple-300">📊 Telemetry V3</a>
+      <a href="../whitepaper.html" class="hover:text-purple-300">📄 White Paper</a>
+    </div>
+  </nav>
 
   <div class="starfield"></div>
 
-  <div
-    class="relative min-h-screen w-full flex flex-col items-center justify-center py-16 px-4 overflow-hidden"
-  >
-    <div class="text-center mb-10 z-10">
+  <div class="relative min-h-[85vh] w-full flex flex-col items-center justify-center py-12 px-4">
+    <div class="text-center mb-8 z-10">
+      <div class="inline-block px-3 py-1 bg-purple-900/50 text-purple-300 text-xs font-mono font-bold rounded-full border border-purple-700/50 mb-2">
+        POPUP WIDGET PREVIEW
+      </div>
       <h1 class="text-3xl md:text-5xl font-black gradient-text">
         Vyapaar ka AI Yug
       </h1>
-      <p class="text-xl md:text-2xl font-light text-gray-200 mt-2">
-        हर दुकानदार की डिजिटल क्रांति
-      </p>
-      <p class="text-lg text-gray-400 mt-4 max-w-2xl mx-auto">
-        Choose the perfect social media pack to start your digital growth
-        journey.
+      <p class="text-lg md:text-xl font-light text-gray-200 mt-1">
+        हर दुकानदार की डिजिटल क्रांति • Special Social & AI Growth Packs
       </p>
     </div>
 
-    <div class="swiper-container max-w-7xl mx-auto z-10">
-      <div class="swiper-wrapper">
-        <!-- CARD 1 -->
-        <div class="swiper-slide">
-          <div class="glowing-card p-8 flex flex-col h-full shadow-lg">
-            <div class="mb-6">
-              <h3 class="text-3xl font-extrabold mb-2">🌱 Digital Foundation</h3>
-              <p class="text-gray-300 text-sm">
-                Entry-level social media marketing pack for MSMEs in Lucknow.
-              </p>
-            </div>
-
-            <div class="mb-6">
-              <div class="flex items-baseline mb-2">
-                <span class="text-5xl font-black">₹1500</span>
-                <span class="text-xl font-medium text-gray-300">/mo</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="text-lg line-through text-gray-400">₹3500</span>
-                <span
-                  class="bg-green-500/20 text-green-300 text-xs font-semibold px-2 py-1 rounded-full"
-                  >Save 57%</span
-                >
-              </div>
-            </div>
-
-            <ul class="space-y-3 text-gray-200 mb-8 flex-grow">
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-                  />
-                  <path
-                    d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"
-                  />
-                </svg>
-                <span><span class="feature-highlight">10</span> Promotion Posters</span>
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
-                  />
-                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                  <path d="M10 9H8" />
-                  <path d="M16 13H8" />
-                  <path d="M16 17H8" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">20</span> Post
-                  Text/Templates</span
-                >
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2Z"
-                  />
-                  <path
-                    d="M10.3 16a2.3 2.3 0 0 0-1.2-3.1 2.4 2.4 0 0 0-3.1 1.2 2.3 2.3 0 0 0 1.2 3.1 2.4 2.4 0 0 0 3.1-1.2Z"
-                  />
-                  <path d="m14.8 12.5 3.5 3.5" />
-                </svg>
-                <span><span class="feature-highlight">1</span> SEO Blog/Article</span>
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path d="m16 13 5.223 3.482a.5.5 0 0 1 0 .836L16 20.818V13Z" />
-                  <path d="M4 8h8" />
-                  <path d="M4 12h8" />
-                  <path d="M4 16h8" />
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                </svg>
-                <span><span class="feature-highlight">4</span> Reels/Stories</span>
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
-                  />
-                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                  <path d="M7 17l.9-1.8a.5.5 0 0 1 .8 0L9.6 17" />
-                  <path
-                    d="M10 13c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8"
-                  />
-                  <path
-                    d="M14 13c1.7 0 3 1.3 3 3s-1.3 3-3 3c-.8 0-1.5-.3-2-.8"
-                  />
-                </svg>
-                <span
-                  ><span class="feature-highlight">Basic</span> Brand Kit & Profile
-                  Optimization</span
-                >
-              </li>
-            </ul>
-
-            <a
-              href="#"
-              class="btn-animated btn-purple block w-full text-center text-white font-bold py-4 px-6 rounded-lg"
-            >
-              Start Your Foundation
-            </a>
+    <!-- CARDS CONTAINER -->
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 z-10">
+      
+      <!-- CARD 1 -->
+      <div class="glowing-card p-6 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-mono text-purple-400 font-bold mb-1">ENTRY LEVEL</div>
+          <h3 class="text-2xl font-bold mb-2">🌱 Digital Foundation</h3>
+          <p class="text-gray-300 text-xs mb-4">Entry-level social media marketing pack for MSMEs.</p>
+          <div class="mb-4">
+            <span class="text-4xl font-black">₹1,500</span><span class="text-sm text-gray-400">/mo</span>
+            <span class="ml-2 text-xs line-through text-gray-500">₹3,500</span>
           </div>
+          <ul class="space-y-2 text-xs text-gray-300 mb-6">
+            <li>✓ 10 Promotion Posters</li>
+            <li>✓ 20 Post Templates</li>
+            <li>✓ 1 SEO Blog Article</li>
+            <li>✓ 4 Reels/Stories</li>
+          </ul>
         </div>
-
-        <!-- CARD 2 -->
-        <div class="swiper-slide">
-          <div class="glowing-card p-8 flex flex-col h-full shadow-lg">
-            <div class="mb-6">
-              <h3 class="text-3xl font-extrabold mb-2">🚀 Digital Expansion</h3>
-              <p class="text-gray-300 text-sm">
-                Upgrade social media—advanced marketing tools for MSMEs.
-              </p>
-            </div>
-
-            <div class="mb-6">
-              <div class="flex items-baseline mb-2">
-                <span class="text-5xl font-black">₹3000</span>
-                <span class="text-xl font-medium text-gray-300">/mo</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="text-lg line-through text-gray-400">₹5500</span>
-                <span
-                  class="bg-green-500/20 text-green-300 text-xs font-semibold px-2 py-1 rounded-full"
-                  >Save 45%</span
-                >
-              </div>
-            </div>
-
-            <ul class="space-y-3 text-gray-200 mb-8 flex-grow">
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-                  />
-                  <path
-                    d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"
-                  />
-                </svg>
-                <span><span class="feature-highlight">15</span> Promotion Posters</span>
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
-                  />
-                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                  <path d="M10 9H8" />
-                  <path d="M16 13H8" />
-                  <path d="M16 17H8" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">20</span> Posts (inc.
-                  Blog/Quiz)</span
-                >
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2Z"
-                  />
-                  <path
-                    d="M10.3 16a2.3 2.3 0 0 0-1.2-3.1 2.4 2.4 0 0 0-3.1 1.2 2.3 2.3 0 0 0 1.2 3.1 2.4 2.4 0 0 0 3.1-1.2Z"
-                  />
-                  <path d="m14.8 12.5 3.5 3.5" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">5</span> Blogs/Articles
-                  (Authority Focus)</span
-                >
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path d="m16 13 5.223 3.482a.5.5 0 0 1 0 .836L16 20.818V13Z" />
-                  <path d="M4 8h8" />
-                  <path d="M4 12h8" />
-                  <path d="M4 16h8" />
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">8</span> Reels/Stories (Brand
-                  Storytelling)</span
-                >
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
-                  />
-                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                  <path d="M7 17l.9-1.8a.5.5 0 0 1 .8 0L9.6 17" />
-                  <path
-                    d="M10 13c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8"
-                  />
-                  <path
-                    d="M14 13c1.7 0 3 1.3 3 3s-1.3 3-3 3c-.8 0-1.5-.3-2-.8"
-                  />
-                </svg>
-                <span
-                  ><span class="feature-highlight">Enhanced</span> Brand Kit &
-                  Optimization</span
-                >
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path d="M12 3a9 9 0 1 0 9 9" />
-                  <path d="M22 3 12 13" />
-                  <path d="m17 3 5 5" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">Competitor</span> Analysis &
-                  Market Research</span
-                >
-              </li>
-            </ul>
-
-            <a
-              href="#"
-              class="btn-animated btn-blue block w-full text-center text-white font-bold py-4 px-6 rounded-lg"
-            >
-              Expand Your Business
-            </a>
-          </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="swiper-slide">
-          <div class="glowing-card p-8 flex flex-col h-full shadow-lg">
-            <div class="mb-6">
-              <h3 class="text-3xl font-extrabold mb-2">👑 Digital Dominance</h3>
-              <p class="text-gray-300 text-sm">
-                Premium social media, content, & integrated automation for
-                MSMEs.
-              </p>
-            </div>
-
-            <div class="mb-6">
-              <div class="flex items-baseline mb-2">
-                <span class="text-5xl font-black">₹4500</span>
-                <span class="text-xl font-medium text-gray-300">/mo</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="text-lg line-through text-gray-400">₹7000</span>
-                <span
-                  class="bg-green-500/20 text-green-300 text-xs font-semibold px-2 py-1 rounded-full"
-                  >Save 36%</span
-                >
-              </div>
-            </div>
-
-            <ul class="space-y-3 text-gray-200 mb-8 flex-grow">
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-                  />
-                  <path
-                    d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"
-                  />
-                </svg>
-                <span><span class="feature-highlight">30</span> Promotion Posters</span>
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
-                  />
-                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                  <path d="M10 9H8" />
-                  <path d="M16 13H8" />
-                  <path d="M16 17H8" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">30</span> Comprehensive Post
-                  Templates</span
-                >
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path
-                    d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2Z"
-                  />
-                  <path
-                    d="M10.3 16a2.3 2.3 0 0 0-1.2-3.1 2.4 2.4 0 0 0-3.1 1.2 2.3 2.3 0 0 0 1.2 3.1 2.4 2.4 0 0 0 3.1-1.2Z"
-                  />
-                  <path d="m14.8 12.5 3.5 3.5" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">12</span> Blogs/Articles
-                  (Thought Leadership)</span
-                >
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path d="m16 13 5.223 3.482a.5.5 0 0 1 0 .836L16 20.818V13Z" />
-                  <path d="M4 8h8" />
-                  <path d="M4 12h8" />
-                  <path d="M4 16h8" />
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">12</span> Reels/Stories (Brand
-                  Storytelling)</span
-                >
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path d="m3 11 18-5v12L3 14v-3z" />
-                  <path d="m3 7 18-5" />
-                  <path d="m3 19 18-5" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">Full Strategy</span> &amp;
-                  WhatsApp/Telegram Reminders</span
-                >
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <rect width="18" height="14" x="3" y="8" rx="2" />
-                  <path d="M8 10V7a4 4 0 1 1 8 0v3" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">Landing Page</span> / Website
-                  Setup</span
-                >
-              </li>
-              <li class="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="url(#icon-gradient)"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mr-3 flex-shrink-0"
-                >
-                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z" />
-                  <path d="M12 12a4 4 0 1 0 4 4 4 4 0 0 0-4-4Z" />
-                </svg>
-                <span
-                  ><span class="feature-highlight">Full Profile</span>
-                  Optimisation in Google &amp; AI Search</span
-                >
-              </li>
-            </ul>
-
-            <a
-              href="#"
-              class="btn-animated btn-pink block w-full text-center text-white font-bold py-4 px-6 rounded-lg"
-            >
-              Dominate Your Market
-            </a>
-          </div>
-        </div>
+        <a href="https://wa.me/919119993389" target="_blank" class="w-full text-center py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg text-xs uppercase tracking-wider block">
+          Claim Offer
+        </a>
       </div>
 
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-pagination"></div>
+      <!-- CARD 2 -->
+      <div class="glowing-card p-6 flex flex-col justify-between border-2 border-indigo-500 relative">
+        <div class="absolute -top-3 right-4 bg-indigo-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">POPULAR</div>
+        <div>
+          <div class="text-xs font-mono text-indigo-400 font-bold mb-1">GROWTH PACK</div>
+          <h3 class="text-2xl font-bold mb-2">🚀 AI Growth Surge</h3>
+          <p class="text-gray-300 text-xs mb-4">Complete AI marketing & automation stack for scaling stores.</p>
+          <div class="mb-4">
+            <span class="text-4xl font-black">₹3,500</span><span class="text-sm text-gray-400">/mo</span>
+            <span class="ml-2 text-xs line-through text-gray-500">₹7,500</span>
+          </div>
+          <ul class="space-y-2 text-xs text-gray-300 mb-6">
+            <li>✓ Full VyapaarFlow AI Access</li>
+            <li>✓ 25 Custom Social Creatives</li>
+            <li>✓ 8 HD Video Reels</li>
+            <li>✓ Netra Hindi CRM Active</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/919119993389" target="_blank" class="w-full text-center py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg text-xs uppercase tracking-wider block shadow-lg">
+          Get Started
+        </a>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="glowing-card p-6 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-mono text-pink-400 font-bold mb-1">ENTERPRISE</div>
+          <h3 class="text-2xl font-bold mb-2">👑 Market Dominance</h3>
+          <p class="text-gray-300 text-xs mb-4">Dedicated AI team & omnichannel dominance for top brands.</p>
+          <div class="mb-4">
+            <span class="text-4xl font-black">₹7,500</span><span class="text-sm text-gray-400">/mo</span>
+            <span class="ml-2 text-xs line-through text-gray-500">₹15,000</span>
+          </div>
+          <ul class="space-y-2 text-xs text-gray-300 mb-6">
+            <li>✓ Custom AI SaaS Tool Build</li>
+            <li>✓ Full Web + Mobile App Portal</li>
+            <li>✓ Dedicated Account Manager</li>
+            <li>✓ GeM & Govt Portal Support</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/919119993389" target="_blank" class="w-full text-center py-3 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-lg text-xs uppercase tracking-wider block">
+          Dominate Your Market
+        </a>
+      </div>
+
     </div>
   </div>
 
-  <!-- Swiper.js -->
-  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <footer class="text-center py-6 font-mono2 text-xs text-gray-500 border-t border-purple-900/30">
+    <p>© 2026 Sudarshan AI Labs • <a href="../index.html" class="text-purple-400 hover:underline">Return to Main Site</a></p>
+  </footer>
 
-  <script>
-    const swiper = new Swiper(".swiper-container", {
-      loop: true,
-      centeredSlides: true,
-      grabCursor: true,
-      speed: 900,
-      autoplay: {
-        delay: 3000,
-        disableOnInteraction: false,
-      },
-      slidesPerView: "auto",
-      spaceBetween: 24,
-      effect: "coverflow",
-      coverflowEffect: {
-        rotate: 12,
-        stretch: 0,
-        depth: 160,
-        modifier: 1,
-        slideShadows: false,
-      },
-      breakpoints: {
-        320: {
-          slidesPerView: 1,
-          spaceBetween: 16,
-        },
-        640: {
-          slidesPerView: 1.1,
-          spaceBetween: 18,
-        },
-        1024: {
-          slidesPerView: 2.3,
-          spaceBetween: 22,
-        },
-        1280: {
-          slidesPerView: 3,
-          spaceBetween: 24,
-        },
-      },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-        dynamicBullets: true,
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-    });
-  </script>
 </body>
 </html>

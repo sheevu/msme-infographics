@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="hi-IN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Bharat Growth Times | Sudarshan AI Labs Lucknow</title>
+  <meta name="description" content="Bharat's #1 Hindi-First AI Newspaper & MSME Growth Platform by Sudarshan AI Labs, Gomti Nagar Lucknow.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fcfbf7;
+      color: #1a1a1a;
+      overflow-x: hidden;
+    }
+    .font-headline { font-family: 'Playfair Display', Georgia, serif; }
+    .font-blackletter { font-family: 'Cinzel', serif; }
+    .font-hindi { font-family: 'Tiro Devanagari Hindi', serif; }
+    .font-mono2 { font-family: 'JetBrains Mono', monospace; }
+    .font-rozha { font-family: 'Rozha One', serif; }
+
+    .dropcap:first-letter {
+      float: left;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 3.4em;
+      line-height: 0.8;
+      margin: 0.08em 0.12em 0 0;
+      color: #1a1a1a;
+    }
+    .col-rule { column-rule: 1px solid #d6d0c0; }
+    
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-animate {
+      display: flex;
+      width: max-content;
+      animation: ticker 25s linear infinite;
+    }
+    .ticker-animate:hover { animation-play-state: paused; }
+
+    .paper-grain {
+      background-color: #fefcf5;
+      background-image: radial-gradient(#d6d0c0 0.4px, transparent 0.4px);
+      background-size: 12px 12px;
+    }
+
+    /* Popup Modal Styles */
+    .glowing-card {
+      position: relative;
+      background: rgba(15, 10, 30, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glowing-card:hover {
+      border-color: rgba(168, 85, 247, 0.5);
+      box-shadow: 0 15px 40px rgba(168, 85, 247, 0.25);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #c084fc, #60a5fa, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .swiper-button-next, .swiper-button-prev {
+      color: #c084fc !important;
+    }
+    .swiper-pagination-bullet-active {
+      background: #c084fc !important;
+      width: 24px !important;
+      border-radius: 6px !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1a1a1a] selection:text-[#fefcf5]">
+
+  <!-- TOP TICKER BAR -->
+  <div class="bg-[#1a1a1a] text-[#f4efe3] font-mono2 text-[11px] tracking-widest py-2 overflow-hidden border-b border-[#333] flex items-center z-50 relative">
+    <div class="bg-[#FF0000] text-white px-3 py-0.5 text-[10px] font-bold uppercase shrink-0 z-10 ml-2 rounded-[2px] animate-pulse">FLASH NEWS</div>
+    <div class="ticker-animate whitespace-nowrap shrink-0">
+      <span class="mx-8">SYS_LOG: LUCKNOW NODE ACTIVE | DPIIT +420 STARTUPS | KIRANA SAATHI 42MS LATENCY | KANOON GPT DEPLOYED | GE M PORTAL 3.2L CRORE GMV | BHARAT GROWTH TIMES • VOL 1 NO 1 • PRICE ₹89 •</span>
+      <span class="mx-8">SYS_LOG: LUCKNOW NODE ACTIVE | DPIIT +420 STARTUPS | KIRANA SAATHI 42MS LATENCY | KANOON GPT DEPLOYED | GE M PORTAL 3.2L CRORE GMV | BHARAT GROWTH TIMES • VOL 1 NO 1 • PRICE ₹89 •</span>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION MENU BAR -->
+  <header class="bg-[#fefcf5]/95 backdrop-blur-md border-b-[4px] border-double border-[#1a1a1a] sticky top-0 z-40 shadow-sm transition-all">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-6 py-2.5 flex items-center justify-between gap-4">
+      
+      <!-- LOGO & BRAND -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-[#1a1a1a] text-[#fefcf5] flex items-center justify-center font-blackletter text-lg font-bold group-hover:scale-105 transition-transform">
+          SG
+        </div>
+        <div>
+          <div class="font-blackletter text-lg md:text-xl font-bold tracking-tight leading-none text-[#1a1a1a]">
+            SUDARSHAN AI
+          </div>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span class="w-2 h-2 rounded-full bg-[#10b981] animate-ping"></span>
+            <span class="font-mono2 text-[9px] tracking-widest uppercase opacity-70">LUCKNOW HQ • ONLINE</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAV LINKS -->
+      <nav class="hidden lg:flex items-center gap-1 bg-[#f4efe3] p-1 rounded-lg border border-[#d6d0c0]">
+        <a href="index.html" class="px-3 py-1.5 text-[11px] font-mono2 tracking-wider uppercase font-bold bg-[#1a1a1a] text-[#fefcf5] rounded transition">
+          🗞️ Newspaper
+        </a>
+        <a href="vyapaarflow.html" class="px-3 py-1.5 text-[11px] font-mono2 tracking-wider uppercase font-medium text-[#1a1a1a] hover:bg-[#1a1a1a]/10 rounded transition">
+          ⚡ VyapaarFlow AI
+        </a>
+        <a href="telemetry.html" class="px-3 py-1.5 text-[11px] font-mono2 tracking-wider uppercase font-medium text-[#1a1a1a] hover:bg-[#1a1a1a]/10 rounded transition">
+          📊 Telemetry V3
+        </a>
+        <a href="whitepaper.html" class="px-3 py-1.5 text-[11px] font-mono2 tracking-wider uppercase font-medium text-[#1a1a1a] hover:bg-[#1a1a1a]/10 rounded transition">
+          📄 White Paper
+        </a>
+        <button onclick="openPopupModal()" class="px-3 py-1.5 text-[11px] font-mono2 tracking-wider uppercase font-bold text-[#6C63FF] hover:bg-[#6C63FF]/10 rounded transition flex items-center gap-1">
+          💎 Offers & Pricing
+        </button>
+      </nav>
+
+      <!-- RIGHT ACTION BUTTONS -->
+      <div class="hidden md:flex items-center gap-2">
+        <a href="https://vyapai.in/" target="_blank" rel="noopener" class="px-3 py-1.5 bg-[#6C63FF] text-white text-[11px] font-mono2 tracking-widest uppercase rounded hover:bg-[#5a52e0] transition shadow-sm">
+          VYAPAI.IN
+        </a>
+        <a href="https://netra-crm-1.netlify.app/" target="_blank" rel="noopener" class="px-3 py-1.5 bg-[#1a1a1a] text-white text-[11px] font-mono2 tracking-widest uppercase rounded hover:bg-black transition shadow-sm">
+          NETRA CRM
+        </a>
+        <a href="https://wa.me/919119993389" target="_blank" rel="noopener" class="px-3 py-1.5 bg-[#25D366] text-white text-[11px] font-mono2 tracking-widest uppercase rounded hover:bg-[#20bd5a] transition shadow-sm flex items-center gap-1">
+          <span>💬 WHATSAPP</span>
+        </a>
+      </div>
+
+      <!-- MOBILE HAMBURGER TOGGLE -->
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 border border-[#1a1a1a] rounded bg-[#fefcf5] text-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white transition">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#d6d0c0] bg-[#fefcf5] px-4 py-4 space-y-2">
+      <a href="index.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-bold bg-[#1a1a1a] text-white rounded">
+        🗞️ Newspaper Edition (Current)
+      </a>
+      <a href="vyapaarflow.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-semibold text-[#1a1a1a] bg-[#f4efe3] hover:bg-[#1a1a1a] hover:text-white rounded transition">
+        ⚡ VyapaarFlow AI Infographic
+      </a>
+      <a href="telemetry.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-semibold text-[#1a1a1a] bg-[#f4efe3] hover:bg-[#1a1a1a] hover:text-white rounded transition">
+        📊 Autonomous Telemetry V3
+      </a>
+      <a href="whitepaper.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-semibold text-[#1a1a1a] bg-[#f4efe3] hover:bg-[#1a1a1a] hover:text-white rounded transition">
+        📄 Hindi-First White Paper 2026
+      </a>
+      <button onclick="openPopupModal(); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-bold text-[#6C63FF] bg-[#6C63FF]/10 rounded border border-[#6C63FF]/30">
+        💎 View Special Offers & Pricing
+      </button>
+      <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[#d6d0c0]">
+        <a href="https://vyapai.in/" target="_blank" class="py-2 text-center bg-[#6C63FF] text-white text-[10px] font-mono2 rounded">VYAPAI</a>
+        <a href="https://netra-crm-1.netlify.app/" target="_blank" class="py-2 text-center bg-[#1a1a1a] text-white text-[10px] font-mono2 rounded">NETRA</a>
+        <a href="https://wa.me/919119993389" target="_blank" class="py-2 text-center bg-[#25D366] text-white text-[10px] font-mono2 rounded">WHATSAPP</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NEWSPAPER HEADER BANNER -->
+  <div class="max-w-[1400px] mx-auto px-4 md:px-6 pt-4 pb-2 border-b border-[#1a1a1a]">
+    <div class="flex justify-between items-center text-[10px] font-mono2 tracking-[0.2em] uppercase opacity-70 mb-2">
+      <span>EST. 2025 • LUCKNOW • AWADH</span>
+      <span class="hidden md:inline">WEATHER: LUCKNOW 34°C PARTLY CLOUDY • HUMIDITY 67%</span>
+      <span>FRIDAY, JULY 24, 2026</span>
+    </div>
+    
+    <div class="text-center my-2">
+      <h1 class="font-blackletter text-[36px] sm:text-[54px] md:text-[76px] lg:text-[90px] leading-[0.88] tracking-tight text-[#1a1a1a]">
+        THE BHARAT GROWTH TIMES
+      </h1>
+      <div class="flex justify-center items-center gap-2 md:gap-4 mt-2 font-mono2 text-[9px] md:text-[11px] tracking-[0.18em] uppercase border-t border-b border-[#1a1a1a] py-2">
+        <span class="font-bold text-[#FF0000]">Sudarshan AI Labs Special Edition</span>
+        <span class="w-1.5 h-1.5 bg-[#1a1a1a] rounded-full hidden md:block"></span>
+        <span>Lucknow Edition | Vol 1 No 1 | Price ₹89</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NEWSPAPER CONTENT CONTAINER -->
+  <main class="max-w-[1400px] mx-auto px-3 md:px-6 py-6">
+    
+    <!-- PAGE CONTROLS & THUMBNAILS NAV -->
+    <div class="flex flex-wrap justify-between items-center mb-4 gap-2 font-mono2 text-[11px] tracking-wider uppercase bg-[#f4efe3] p-3 rounded border border-[#d6d0c0]">
+      <div class="flex items-center gap-2">
+        <button id="prev-page-btn" onclick="changePage(currentPage - 1)" class="px-3 py-1.5 bg-[#1a1a1a] text-white rounded disabled:opacity-30 disabled:pointer-events-none hover:bg-black transition">
+          ← PREV PAGE
+        </button>
+        <span id="page-indicator-text" class="font-bold px-2">PAGE 1 OF 8 • FRONT PAGE EXCLUSIVE</span>
+        <button id="next-page-btn" onclick="changePage(currentPage + 1)" class="px-3 py-1.5 bg-[#1a1a1a] text-white rounded disabled:opacity-30 disabled:pointer-events-none hover:bg-black transition">
+          NEXT PAGE →
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1 overflow-x-auto py-1 max-w-full">
+        <button onclick="changePage(0)" class="page-thumb-btn px-2.5 py-1 border rounded text-[10px] font-bold bg-[#1a1a1a] text-white border-[#1a1a1a]" data-page="0">P1: Front</button>
+        <button onclick="changePage(1)" class="page-thumb-btn px-2.5 py-1 border rounded text-[10px] bg-white border-[#d6d0c0]" data-page="1">P2: Business</button>
+        <button onclick="changePage(2)" class="page-thumb-btn px-2.5 py-1 border rounded text-[10px] bg-white border-[#d6d0c0]" data-page="2">P3: Editorial</button>
+        <button onclick="changePage(3)" class="page-thumb-btn px-2.5 py-1 border rounded text-[10px] bg-white border-[#d6d0c0]" data-page="3">P4: VyapaarFlow</button>
+        <button onclick="changePage(4)" class="page-thumb-btn px-2.5 py-1 border rounded text-[10px] bg-white border-[#d6d0c0]" data-page="4">P5: Gemini AI</button>
+        <button onclick="changePage(5)" class="page-thumb-btn px-2.5 py-1 border rounded text-[10px] bg-white border-[#d6d0c0]" data-page="5">P6: WhitePaper</button>
+        <button onclick="changePage(6)" class="page-thumb-btn px-2.5 py-1 border rounded text-[10px] bg-white border-[#d6d0c0]" data-page="6">P7: Telemetry</button>
+        <button onclick="changePage(7)" class="page-thumb-btn px-2.5 py-1 border rounded text-[10px] bg-white border-[#d6d0c0]" data-page="7">P8: Links</button>
+      </div>
+    </div>
+
+    <!-- NEWSPAPER SHEET BOX -->
+    <div class="bg-[#fefcf5] shadow-[0_20px_80px_rgba(0,0,0,0.12)] border border-[#d6d0c0] paper-grain rounded p-4 md:p-8 lg:p-10 transition-all duration-300 min-h-[600px]">
+      
+      <!-- EDITOR NOTE BANNER -->
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_280px] gap-4 mb-6 pb-6 border-b border-[#d6d0c0] border-dashed">
+        <div class="flex gap-3 items-start">
+          <div class="w-12 h-12 rounded-full bg-[#1a1a1a] text-[#fefcf5] flex items-center justify-center font-blackletter text-xl shrink-0 font-bold">
+            SG
+          </div>
+          <div>
+            <div class="font-mono2 text-[10px] tracking-widest uppercase opacity-60">Editor's Note • Sheevum Goel, Founder Sudarshan AI Labs</div>
+            <p class="font-headline text-[14px] leading-[1.6] mt-1 italic text-[#2a2a2a]">
+              "We are building the Operating System for 50 Million MSMEs. This edition is our declaration — Hindi-first, WhatsApp-native, Agentic. From Lucknow to Bharat."
+            </p>
+          </div>
+        </div>
+        <div class="border border-[#1a1a1a] p-3 bg-[#f4efe3] font-mono2 text-[11px] flex justify-between rounded">
+          <div>
+            <div class="opacity-60 tracking-widest text-[9px]">LUCKNOW HQ</div>
+            <div class="text-[22px] font-bold leading-none mt-1">34°C</div>
+            <div class="opacity-70 mt-1 text-[10px]">AQI 112 • Good</div>
+          </div>
+          <div class="text-right opacity-70 text-[10px]">
+            <div>↑ 36° • ↓ 28°</div>
+            <div class="mt-2">HUM 67%</div>
+            <div>WIND 8 km/h</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC PAGE CONTENT CONTAINER -->
+      <div id="newspaper-pages-view">
+
+        <!-- PAGE 0: FRONT PAGE -->
+        <div id="page-0" class="page-content block">
+          <div class="text-center border-b-4 border-[#1a1a1a] pb-4 mb-6">
+            <div class="inline-block border border-[#1a1a1a] px-3 py-1 font-mono2 text-[10px] tracking-widest uppercase mb-3 bg-[#f4efe3]">
+              Front Page Exclusive • Lucknow Bureau
+            </div>
+            <h2 class="font-headline font-black text-[28px] md:text-[50px] leading-[0.98] text-[#1a1a1a] font-hindi">
+              2025 में ऑनलाइन बढ़ें | लखनऊ की #1 डिजिटल मार्केटिंग एजेंसी
+            </h2>
+            <p class="font-hindi text-[15px] md:text-[18px] mt-3 opacity-90 max-w-3xl mx-auto leading-[1.6]">
+              आपका व्यापार, हमारी डिजिटल क्रांति। AI-पावर्ड मार्केटिंग जो समझे भारत की नब्ज। किराना से कारखाना तक - हर MSME की ग्रोथ पार्टनर।
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-8">
+            <div class="columns-1 md:columns-2 gap-8 col-rule">
+              <div class="break-inside-avoid mb-6">
+                <h3 class="font-headline font-bold text-[18px] leading-tight border-l-4 border-[#1a1a1a] pl-3">
+                  हिंदी-फर्स्ट CRM: भारत का पहला
+                </h3>
+                <p class="font-body text-[13px] leading-[1.7] text-justify mt-2 dropcap">
+                  लखनऊ के दिल से निकली तकनीक अब पूरे भारत के छोटे व्यापारियों की आवाज बन रही है। Netra CRM में अब आप अपने ग्राहक को उसी भाषा में समझ सकते हैं जिसमें वो सपने देखते हैं। अब रिपोर्ट अंग्रेजी में नहीं, आपकी भाषा में।
+                </p>
+                <div class="mt-4 border-2 border-[#1a1a1a] bg-[#f4efe3] p-3 font-hindi text-[12px] rounded">
+                  <div class="font-mono2 text-[9px] tracking-widest uppercase opacity-60 mb-2">लाइव कस्टमर कार्ड • हिंदी</div>
+                  <div class="space-y-2">
+                    <div class="flex justify-between border-b border-dashed border-[#d6d0c0] pb-1">
+                      <span class="opacity-70">ग्राहक विवरण</span><span class="font-bold">राजेश कुमार</span>
+                    </div>
+                    <div class="flex justify-between border-b border-dashed border-[#d6d0c0] pb-1">
+                      <span class="opacity-70">अंतिम खरीद</span><span>15 जून 2025</span>
+                    </div>
+                    <div class="flex justify-between border-b border-dashed border-[#d6d0c0] pb-1">
+                      <span class="opacity-70">कुल खर्च</span><span class="font-bold">₹2,450</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="opacity-70">बिक्री विश्लेषण</span><span class="font-bold text-[#10b981]">₹85,420 +42%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="break-inside-avoid mb-6">
+                <h3 class="font-headline font-bold text-[16px]">क्यों लखनऊ? क्यों अब?</h3>
+                <p class="font-body text-[12.5px] leading-[1.7] text-justify mt-2">
+                  UP is India's largest MSME state with 90 Lakh+ enterprises. Yet digital adoption is below 12%. Sudarshan AI Labs was born in Gomti Nagar to serve Bharat where Bharat lives — in Hindi, Awadhi, Bhojpuri, on WhatsApp.
+                </p>
+                <div class="mt-3 border border-dashed border-[#1a1a1a] p-3 bg-[#fffbeb] rounded">
+                  <div class="font-mono2 text-[9px] tracking-widest uppercase font-bold">By The Numbers</div>
+                  <div class="grid grid-cols-3 gap-2 mt-2 text-center">
+                    <div><div class="font-headline font-black text-[18px]">500+</div><div class="font-mono2 text-[9px]">MSMEs</div></div>
+                    <div><div class="font-headline font-black text-[18px]">42ms</div><div class="font-mono2 text-[9px]">Latency</div></div>
+                    <div><div class="font-headline font-black text-[18px]">14Cr</div><div class="font-mono2 text-[9px]">TAM</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SIDEBAR PACKS & OFFER -->
+            <div class="space-y-4">
+              <div class="border-[3px] border-[#1a1a1a] bg-[#f4efe3] p-5 relative rounded">
+                <div class="absolute -top-3 -right-3 bg-[#FF0000] text-white font-mono2 text-[9px] px-2 py-1 tracking-widest uppercase rotate-3 rounded font-bold shadow">STARTER PACK</div>
+                <div class="font-blackletter text-[20px] font-bold">Starter Pack</div>
+                <div class="font-headline font-black text-[34px] leading-none mt-1">₹89 <span class="text-[14px] font-normal opacity-60">/month</span></div>
+                <div class="mt-3 font-mono2 text-[10px] tracking-widest uppercase opacity-70">Includes • एक पेज वेबसाइट • गूगल माय बिजनेस • बेसिक SEO • व्हाट्सएप्प</div>
+                <button onclick="openPopupModal()" class="mt-4 w-full bg-[#1a1a1a] text-[#fefcf5] py-2.5 font-mono2 text-[11px] tracking-widest uppercase rounded hover:bg-black transition">
+                  SEE SPECIAL OFFERS →
+                </button>
+              </div>
+
+              <div class="border-2 border-[#6C63FF] bg-[#6C63FF]/5 p-5 rounded">
+                <div class="flex justify-between items-start">
+                  <div class="font-headline font-black text-[18px]">Growth Accelerator</div>
+                  <div class="bg-[#6C63FF] text-white text-[10px] font-mono2 px-2 py-0.5 rounded uppercase">POPULAR</div>
+                </div>
+                <div class="font-headline font-black text-[28px] mt-1">₹3,499 <span class="text-[12px] opacity-60">/month</span></div>
+                <p class="mt-2 text-[11px] font-body leading-[1.5]">Full AI stack + VyapaarFlow + Website + SEO + Social + Ads. For serious Dukaans going D2C.</p>
+                <a href="vyapaarflow.html" class="mt-3 block w-full text-center border border-[#6C63FF] py-2 font-mono2 text-[11px] tracking-widest uppercase text-[#6C63FF] hover:bg-[#6C63FF] hover:text-white transition rounded">
+                  EXPLORE VYAPAARFLOW →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 1: BUSINESS -->
+        <div id="page-1" class="page-content hidden">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="h-[2px] w-8 bg-[#1a1a1a]"></div>
+            <span class="font-mono2 text-[10px] tracking-[0.25em] uppercase font-bold">Vyapaar Samachar • Business Beat</span>
+          </div>
+          <h2 class="font-headline font-black text-[28px] md:text-[44px] leading-[0.98]">
+            Digital Kirana Kranti: Local Dukaan Turns Online Powerhouse
+          </h2>
+          <div class="grid grid-cols-3 gap-3 md:gap-6 border-y-2 border-[#1a1a1a] my-6 py-4">
+            <div class="text-center border border-dashed border-[#1a1a1a] p-3 bg-[#f4efe3] rounded">
+              <div class="font-mono2 text-[10px]">GROWTH</div>
+              <div class="font-headline font-black text-[32px] text-[#10b981]">+25%</div>
+              <div class="font-mono2 text-[9px] opacity-70">Reach</div>
+            </div>
+            <div class="text-center border border-dashed border-[#1a1a1a] p-3 bg-[#f4efe3] rounded">
+              <div class="font-mono2 text-[10px]">EXPANSION</div>
+              <div class="font-headline font-black text-[32px] text-[#6C63FF]">+60%</div>
+              <div class="font-mono2 text-[9px] opacity-70">Profit</div>
+            </div>
+            <div class="text-center border border-dashed border-[#1a1a1a] p-3 bg-[#f4efe3] rounded">
+              <div class="font-mono2 text-[10px]">SCALE</div>
+              <div class="font-headline font-black text-[32px] text-[#1a1a1a]">+40%</div>
+              <div class="font-mono2 text-[9px] opacity-70">Orders</div>
+            </div>
+          </div>
+          <div class="text-center py-4">
+            <a href="vyapaarflow.html" class="inline-block bg-[#1a1a1a] text-white px-6 py-3 font-mono2 text-xs uppercase tracking-widest rounded hover:bg-black transition">
+              VIEW FULL VYAPAARFLOW INFOGRAPHIC PAGE →
+            </a>
+          </div>
+        </div>
+
+        <!-- PAGE 2: EDITORIAL -->
+        <div id="page-2" class="page-content hidden">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="h-[2px] w-8 bg-[#1a1a1a]"></div>
+            <span class="font-mono2 text-[10px] tracking-[0.25em] uppercase font-bold">Brand & Sanskriti • Editorial</span>
+          </div>
+          <h2 class="font-headline font-black text-[26px] md:text-[44px] leading-[0.98]">
+            Digital Swaraj - From Aarambh Yug to Vishwaguru 2027
+          </h2>
+          <p class="font-body italic text-[14px] mt-2 max-w-2xl text-slate-700">
+            We don't sell marketing. We sell sovereignty. A dukaan that owns its data, its customers, its destiny.
+          </p>
+          <div class="mt-6 border-l-2 border-[#1a1a1a] pl-6 space-y-6">
+            <div>
+              <div class="font-mono2 text-xs font-bold text-[#6C63FF]">2025 • Aarambh Yug</div>
+              <div class="font-headline font-bold text-lg">Launch Vyapai.in + Netra CRM</div>
+              <p class="text-xs text-slate-600 mt-1">500 MSMEs onboarded in Lucknow & Awadh region. Hindi-first thesis validated.</p>
+            </div>
+            <div>
+              <div class="font-mono2 text-xs font-bold text-[#10b981]">2026 • Grow Digital</div>
+              <div class="font-headline font-bold text-lg">VyapaarFlow AI + Gemini Live Integration</div>
+              <p class="text-xs text-slate-600 mt-1">WhatsApp-native co-pilot. Target 50,000 active MSMEs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 3: VYAPAARFLOW -->
+        <div id="page-3" class="page-content hidden">
+          <h2 class="font-headline font-black text-[26px] md:text-[40px]">VyapaarFlow AI: Sovereign Co-Pilot</h2>
+          <p class="font-body text-xs mt-2 opacity-80">From chaos to clarity: One WhatsApp thread that runs your entire business.</p>
+          <div class="mt-4 p-4 border border-[#1a1a1a] bg-[#f4efe3] rounded font-mono2 text-xs">
+            <span class="font-bold text-[#25D366]">WhatsApp Voice</span> → Sarvam STT → <span class="font-bold text-[#6C63FF]">Growth Advisor AI</span> → Auto Ledger + Bill
+          </div>
+          <div class="mt-6 text-center">
+            <a href="vyapaarflow.html" class="inline-block bg-[#6C63FF] text-white px-6 py-3 font-mono2 text-xs uppercase tracking-widest rounded hover:bg-[#5a52e0] transition">
+              OPEN INTERACTIVE VYAPAARFLOW PAGE →
+            </a>
+          </div>
+        </div>
+
+        <!-- PAGE 4: GEMINI AI -->
+        <div id="page-4" class="page-content hidden">
+          <div class="bg-[#0a0a0f] text-white p-6 rounded-lg font-mono2">
+            <div class="text-[#00d1ff] text-xs font-bold uppercase tracking-widest">LIVE GEMINI AI SUITE INTEGRATED</div>
+            <h2 class="font-headline text-2xl font-bold mt-2">Multilingual Voice OS</h2>
+            <div class="mt-4 p-4 bg-white/5 rounded border border-white/10 text-xs space-y-2">
+              <div class="text-[#00d1ff]">user [Awadhi]: आज कितना स्टॉक बचा है?</div>
+              <div class="text-[#6CFF9A]">→ AI: 42 बोरी चावल, 12 तेल। Reorder alert: तेल 3 दिन में खत्म।</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 5: WHITEPAPER -->
+        <div id="page-5" class="page-content hidden">
+          <h2 class="font-headline font-black text-[26px] md:text-[40px]">White Paper 2026: Hindi-First Frontier</h2>
+          <p class="font-body text-xs mt-2 opacity-80">Strategic roadmap for transforming MSME marketing through voice & predictable AI.</p>
+          <div class="mt-6 text-center">
+            <a href="whitepaper.html" class="inline-block bg-[#1a1a1a] text-white px-6 py-3 font-mono2 text-xs uppercase tracking-widest rounded hover:bg-black transition">
+              READ FULL WHITEPAPER PAGE →
+            </a>
+          </div>
+        </div>
+
+        <!-- PAGE 6: TELEMETRY -->
+        <div id="page-6" class="page-content hidden">
+          <h2 class="font-headline font-black text-[24px] md:text-[36px] font-mono2">Live Telemetry V3</h2>
+          <div class="mt-4 p-4 bg-[#0a0a0f] text-[#6CFF9A] rounded font-mono2 text-xs h-[160px] overflow-hidden">
+            <div>[SYS] LUCKNOW NODE: Active node #420</div>
+            <div>[STT] Latency: 38ms (Awadhifine-tune)</div>
+            <div>[NETRA] Active subscribers: 1,204,500</div>
+          </div>
+          <div class="mt-6 text-center">
+            <a href="telemetry.html" class="inline-block bg-[#10b981] text-white px-6 py-3 font-mono2 text-xs uppercase tracking-widest rounded hover:bg-[#059669] transition">
+              OPEN LIVE TELEMETRY DASHBOARD →
+            </a>
+          </div>
+        </div>
+
+        <!-- PAGE 7: LINKS -->
+        <div id="page-7" class="page-content hidden">
+          <h2 class="font-blackletter text-2xl md:text-3xl text-center">Ecosystem Directory</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+            <a href="https://vyapai.in/" target="_blank" class="p-4 border border-[#1a1a1a] bg-[#f4efe3] rounded text-center font-mono2 text-xs font-bold block hover:bg-[#1a1a1a] hover:text-white transition">
+              VYAPAI.IN →
+            </a>
+            <a href="https://netra-crm-1.netlify.app/" target="_blank" class="p-4 border border-[#1a1a1a] bg-[#f4efe3] rounded text-center font-mono2 text-xs font-bold block hover:bg-[#1a1a1a] hover:text-white transition">
+              NETRA CRM →
+            </a>
+            <a href="https://wa.me/919119993389" target="_blank" class="p-4 border border-[#25D366] bg-[#25D366]/10 rounded text-center font-mono2 text-xs font-bold block text-[#25D366] hover:bg-[#25D366] hover:text-white transition">
+              WHATSAPP (+91 91199 93389) →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#1a1a1a] text-[#fefcf5] mt-16 pt-12 pb-8 border-t-4 border-[#6C63FF]">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+      
+      <!-- COL 1: BRAND -->
+      <div>
+        <div class="font-blackletter text-xl font-bold text-white mb-3">SUDARSHAN AI LABS</div>
+        <p class="font-body text-xs text-gray-300 leading-relaxed mb-4">
+          Building the Sovereign Operating System for 50 Million MSMEs across India. Hindi-first, Voice-native, WhatsApp-powered.
+        </p>
+        <div class="font-mono2 text-[10px] text-gray-400">
+          Gomti Nagar, Lucknow, UP • India 226010
+        </div>
+      </div>
+
+      <!-- COL 2: PAGES -->
+      <div>
+        <div class="font-mono2 text-xs font-bold uppercase tracking-widest text-[#6C63FF] mb-3">Site Pages</div>
+        <ul class="space-y-2 font-mono2 text-xs text-gray-300">
+          <li><a href="index.html" class="hover:text-white transition">🗞️ Newspaper Edition</a></li>
+          <li><a href="vyapaarflow.html" class="hover:text-white transition">⚡ VyapaarFlow AI Infographic</a></li>
+          <li><a href="telemetry.html" class="hover:text-white transition">📊 Autonomous Telemetry V3</a></li>
+          <li><a href="whitepaper.html" class="hover:text-white transition">📄 Hindi-First White Paper</a></li>
+          <li><button onclick="openPopupModal()" class="text-[#6C63FF] font-bold hover:underline">💎 Offers & Pricing Modal</button></li>
+        </ul>
+      </div>
+
+      <!-- COL 3: ECOSYSTEM -->
+      <div>
+        <div class="font-mono2 text-xs font-bold uppercase tracking-widest text-[#10b981] mb-3">Ecosystem & Platforms</div>
+        <ul class="space-y-2 font-mono2 text-xs text-gray-300">
+          <li><a href="https://vyapai.in/" target="_blank" class="hover:text-white transition">🌐 Vyapai.in Marketplace</a></li>
+          <li><a href="https://netra-crm-1.netlify.app/" target="_blank" class="hover:text-white transition">📱 Netra Hindi CRM</a></li>
+          <li><a href="https://wa.me/919119993389" target="_blank" class="hover:text-white transition">💬 WhatsApp Direct Support</a></li>
+          <li><a href="https://app.notion.com/p/about-sudarshan-ai-labs/GeM-Growth-Playbook-2026-2028-Sudarshan-AI-Labs-3a522c918f0f81f19c5ce32e1203b249?source=copy_link" target="_blank" class="hover:text-white transition">📘 GeM Growth Playbook</a></li>
+        </ul>
+      </div>
+
+      <!-- COL 4: CONTACT & SUPPORT -->
+      <div>
+        <div class="font-mono2 text-xs font-bold uppercase tracking-widest text-[#FFC107] mb-3">Direct Contact</div>
+        <div class="p-3 bg-white/5 border border-white/10 rounded font-mono2 text-xs space-y-2">
+          <div><span class="opacity-60">WhatsApp:</span> <a href="https://wa.me/919119993389" class="text-[#25D366] font-bold">+91 91199 93389</a></div>
+          <div><span class="opacity-60">Founder:</span> Sheevum Goel</div>
+          <div><span class="opacity-60">HQ:</span> Lucknow, Uttar Pradesh</div>
+          <div class="pt-1"><span class="inline-block w-2 h-2 rounded-full bg-[#10b981] mr-1"></span> <span class="text-[10px] text-[#10b981]">24/7 AI System Active</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-4 md:px-6 pt-6 border-t border-white/10 text-center font-mono2 text-[10px] text-gray-500 uppercase tracking-widest flex flex-wrap justify-between items-center gap-2">
+      <span>© 2026 SUDARSHAN AI LABS • ALL RIGHTS RESERVED</span>
+      <span>MADE IN LUCKNOW FOR BHARAT 🇮🇳</span>
+    </div>
+  </footer>
+
+  <!-- POPUP MODAL WIDGET (10 SECOND AUTO TRIGGER) -->
+  <div id="popup-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-3 md:p-6 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="relative w-full max-w-5xl bg-[#080414] border border-purple-500/30 rounded-2xl p-4 md:p-8 shadow-2xl text-white max-h-[90vh] overflow-y-auto">
+      
+      <!-- CLOSE BUTTON -->
+      <button onclick="closePopupModal()" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- MODAL HEADER -->
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-mono font-bold mb-2 border border-purple-500/30">
+          ✨ SPECIAL EXCLUSIVE OFFER • SUDARSHAN AI LABS
+        </div>
+        <h2 class="text-2xl md:text-4xl font-black gradient-text">Vyapaar Ka AI Yug: Special Pricing Plans</h2>
+        <p class="text-sm md:text-base text-gray-300 mt-1">Choose your MSME growth pack & launch your business online today</p>
+      </div>
+
+      <!-- SWIPER CAROUSEL IN MODAL -->
+      <div class="swiper-container my-2">
+        <div class="swiper-wrapper">
+          
+          <!-- CARD 1 -->
+          <div class="swiper-slide p-2">
+            <div class="glowing-card p-6 flex flex-col h-full rounded-xl">
+              <div class="text-xs font-mono font-bold text-purple-400 mb-1">STARTER PACK</div>
+              <h3 class="text-2xl font-bold mb-2">🌱 Digital Foundation</h3>
+              <p class="text-xs text-gray-400 mb-4">Entry-level social media & QR store pack for MSMEs.</p>
+              <div class="mb-4">
+                <span class="text-4xl font-black">₹1,500</span><span class="text-xs text-gray-400">/mo</span>
+                <span class="ml-2 text-xs line-through text-gray-500">₹3,500</span>
+                <span class="ml-1 bg-green-500/20 text-green-300 text-[10px] px-2 py-0.5 rounded-full font-bold">Save 57%</span>
+              </div>
+              <ul class="space-y-2 text-xs text-gray-300 mb-6 flex-grow">
+                <li>✓ 10 Promotion Posters</li>
+                <li>✓ 20 Post Templates (Hindi/English)</li>
+                <li>✓ 1 SEO Blog Article</li>
+                <li>✓ 4 Reels/Stories Design</li>
+                <li>✓ WhatsApp Business Integration</li>
+              </ul>
+              <a href="https://wa.me/919119993389?text=Hi,%20I%20want%20the%20Digital%20Foundation%20Starter%20Pack" target="_blank" class="w-full text-center py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg transition text-xs uppercase tracking-wider block">
+                Claim Offer Now
+              </a>
+            </div>
+          </div>
+
+          <!-- CARD 2 (POPULAR) -->
+          <div class="swiper-slide p-2">
+            <div class="glowing-card p-6 flex flex-col h-full rounded-xl border-2 border-indigo-500 shadow-lg relative">
+              <div class="absolute -top-3 right-4 bg-indigo-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                MOST POPULAR
+              </div>
+              <div class="text-xs font-mono font-bold text-indigo-400 mb-1">GROWTH PACK</div>
+              <h3 class="text-2xl font-bold mb-2">🚀 AI Growth Surge</h3>
+              <p class="text-xs text-gray-400 mb-4">Complete AI marketing & automation stack for scaling stores.</p>
+              <div class="mb-4">
+                <span class="text-4xl font-black">₹3,500</span><span class="text-xs text-gray-400">/mo</span>
+                <span class="ml-2 text-xs line-through text-gray-500">₹7,500</span>
+                <span class="ml-1 bg-green-500/20 text-green-300 text-[10px] px-2 py-0.5 rounded-full font-bold">Save 53%</span>
+              </div>
+              <ul class="space-y-2 text-xs text-gray-300 mb-6 flex-grow">
+                <li>✓ Full VyapaarFlow AI Access</li>
+                <li>✓ 25 Custom Social Creatives</li>
+                <li>✓ 8 HD Video Reels</li>
+                <li>✓ Netra Hindi CRM Active</li>
+                <li>✓ Google My Business #1 Ranking</li>
+              </ul>
+              <a href="https://wa.me/919119993389?text=Hi,%20I%20want%20the%20AI%20Growth%20Surge%20Pack" target="_blank" class="w-full text-center py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition text-xs uppercase tracking-wider block shadow-md">
+                Get Started Today
+              </a>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="swiper-slide p-2">
+            <div class="glowing-card p-6 flex flex-col h-full rounded-xl">
+              <div class="text-xs font-mono font-bold text-pink-400 mb-1">ENTERPRISE PACK</div>
+              <h3 class="text-2xl font-bold mb-2">👑 Market Dominance</h3>
+              <p class="text-xs text-gray-400 mb-4">Dedicated AI team & omnichannel dominance for top brands.</p>
+              <div class="mb-4">
+                <span class="text-4xl font-black">₹7,500</span><span class="text-xs text-gray-400">/mo</span>
+                <span class="ml-2 text-xs line-through text-gray-500">₹15,000</span>
+                <span class="ml-1 bg-green-500/20 text-green-300 text-[10px] px-2 py-0.5 rounded-full font-bold">Save 50%</span>
+              </div>
+              <ul class="space-y-2 text-xs text-gray-300 mb-6 flex-grow">
+                <li>✓ Custom AI SaaS Tool Build</li>
+                <li>✓ Full Web + Mobile App Portal</li>
+                <li>✓ Dedicated Account Manager in LKO</li>
+                <li>✓ GeM & Government Portal Support</li>
+                <li>✓ 24/7 Priority SLA Guarantee</li>
+              </ul>
+              <a href="https://wa.me/919119993389?text=Hi,%20I%20want%20the%20Market%20Dominance%20Enterprise%20Pack" target="_blank" class="w-full text-center py-3 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-lg transition text-xs uppercase tracking-wider block">
+                Contact Enterprise Team
+              </a>
+            </div>
+          </div>
+
+        </div>
+        <div class="swiper-pagination mt-4"></div>
+      </div>
+
+      <div class="mt-4 text-center">
+        <button onclick="closePopupModal()" class="text-xs text-gray-400 underline hover:text-white">Skip for now & explore website</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Swiper.js Script -->
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // PAGE SWITCHER LOGIC
+    let currentPage = 0;
+    const pageTitles = [
+      "FRONT PAGE EXCLUSIVE",
+      "BUSINESS BEAT",
+      "EDITORIAL & ROADMAP",
+      "VYAPAARFLOW AI",
+      "GEMINI AI SUITE",
+      "WHITE PAPER 2026",
+      "AUTONOMOUS TELEMETRY",
+      "ECOSYSTEM LINKS"
+    ];
+
+    function changePage(pageIndex) {
+      if (pageIndex < 0 || pageIndex > 7) return;
+      currentPage = pageIndex;
+      
+      // Hide all pages
+      document.querySelectorAll('.page-content').forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('block');
+      });
+
+      // Show selected page
+      const targetPage = document.getElementById(`page-${pageIndex}`);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+        targetPage.classList.add('block');
+      }
+
+      // Update indicator text
+      document.getElementById('page-indicator-text').innerText = `PAGE ${pageIndex + 1} OF 8 • ${pageTitles[pageIndex]}`;
+      
+      // Update buttons
+      document.getElementById('prev-page-btn').disabled = (pageIndex === 0);
+      document.getElementById('next-page-btn').disabled = (pageIndex === 7);
+
+      // Update thumbnails
+      document.querySelectorAll('.page-thumb-btn').forEach((btn, idx) => {
+        if (idx === pageIndex) {
+          btn.className = "page-thumb-btn px-2.5 py-1 border rounded text-[10px] font-bold bg-[#1a1a1a] text-white border-[#1a1a1a]";
+        } else {
+          btn.className = "page-thumb-btn px-2.5 py-1 border rounded text-[10px] bg-white border-[#d6d0c0] text-[#1a1a1a]";
+        }
+      });
+
+      // Scroll smoothly to top of main sheet
+      window.scrollTo({ top: 300, behavior: 'smooth' });
+    }
+
+    // MOBILE MENU TOGGLE
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      
+      if (menu.classList.contains('hidden')) {
+        menu.classList.remove('hidden');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    }
+
+    // POPUP MODAL LOGIC
+    let modalSwiper = null;
+
+    function openPopupModal() {
+      const modal = document.getElementById('popup-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100');
+      
+      if (!modalSwiper) {
+        modalSwiper = new Swiper('.swiper-container', {
+          loop: true,
+          autoplay: { delay: 4000, disableOnInteraction: false },
+          slidesPerView: 1,
+          spaceBetween: 16,
+          pagination: { el: '.swiper-pagination', clickable: true },
+          breakpoints: {
+            640: { slidesPerView: 2, spaceBetween: 20 },
+            1024: { slidesPerView: 3, spaceBetween: 24 }
+          }
+        });
+      }
+    }
+
+    function closePopupModal() {
+      const modal = document.getElementById('popup-modal');
+      modal.classList.remove('opacity-100');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    // Trigger Popup automatically after 10 seconds (10000 ms)
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        openPopupModal();
+      }, 10000);
+    });
+
+    // Close on Escape key press
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePopupModal();
+    });
+  </script>
+</body>
+</html>

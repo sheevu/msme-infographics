@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudarshan AI Labs | Live Telemetry V3 Command Center</title>
+    <meta name="description" content="Live Command Center for Nava-Netra Neural OS, Awadhi NLP Latency & Real-time MSME Telemetry by Sudarshan AI Labs Lucknow.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind & Chart.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #030308; color: #F8FAFC; overflow-x: hidden; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-blackletter { font-family: 'Cinzel', serif; }
+
+        .chart-container { position: relative; width: 100%; height: 320px; }
+        .glass-card { 
+            background: rgba(10, 15, 30, 0.7); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(0, 240, 255, 0.2); 
+            border-radius: 1.25rem; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+            transition: all 0.3s ease; 
+        }
+        .glass-card:hover { 
+            border-color: rgba(255, 0, 127, 0.4); 
+            box-shadow: 0 15px 50px rgba(0,240,255,0.15); 
+        }
+        .text-gradient { 
+            background: linear-gradient(to right, #00F0FF, #FF007F, #FFB300); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .live-indicator { 
+            width: 8px; height: 8px; background-color: #FF007F; border-radius: 50%; display: inline-block; 
+            animation: blink 0.8s infinite alternate; box-shadow: 0 0 10px #FF007F; 
+        }
+        @keyframes blink { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0.4; transform: scale(0.8); } }
+
+        /* Popup Modal Styles */
+        .glowing-card {
+            position: relative;
+            background: rgba(15, 10, 30, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .swiper-button-next, .swiper-button-prev { color: #c084fc !important; }
+        .swiper-pagination-bullet-active { background: #c084fc !important; width: 24px !important; border-radius: 6px !important; }
+    </style>
+</head>
+<body class="antialiased">
+
+  <!-- TOP TICKER BAR -->
+  <div class="bg-[#020205] text-[#00F0FF] font-mono text-[11px] py-2 overflow-hidden border-b border-[#00F0FF]/20 flex items-center z-50 relative">
+    <div class="bg-[#FF007F] text-white px-3 py-0.5 text-[10px] font-bold uppercase shrink-0 z-10 ml-2 rounded">TELEMETRY V3</div>
+    <div class="whitespace-nowrap shrink-0 flex animate-[ticker_25s_linear_infinite] hover:[animation-play-state:paused]">
+      <span class="mx-8">SYS_LOG: LUCKNOW NODE ACTIVE | DPIIT REGISTRATIONS +420 TODAY | KIRANA SAATHI INFERENCE LATENCY 42MS | NEW AGENT DEPLOYED: KANOON GPT | SECTION 3(K) VECTORS OPTIMIZED •</span>
+      <span class="mx-8">SYS_LOG: LUCKNOW NODE ACTIVE | DPIIT REGISTRATIONS +420 TODAY | KIRANA SAATHI INFERENCE LATENCY 42MS | NEW AGENT DEPLOYED: KANOON GPT | SECTION 3(K) VECTORS OPTIMIZED •</span>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION MENU BAR -->
+  <header class="bg-[#030308]/90 backdrop-blur-md border-b border-white/10 sticky top-0 z-40 shadow-xl">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+      
+      <!-- LOGO & BRAND -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-[#00F0FF] text-black flex items-center justify-center font-blackletter text-lg font-bold group-hover:scale-105 transition-transform">
+          SG
+        </div>
+        <div>
+          <div class="font-blackletter text-lg md:text-xl font-bold tracking-tight text-white leading-none">
+            SUDARSHAN <span class="text-[#00F0FF]">AI</span>
+          </div>
+          <div class="flex items-center gap-1.5 mt-0.5 font-mono text-[9px]">
+            <span class="live-indicator"></span>
+            <span class="text-[#00F0FF] font-bold uppercase tracking-widest">TELEMETRY V3 ONLINE</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAV LINKS -->
+      <nav class="hidden lg:flex items-center gap-1 bg-black/60 p-1 rounded-lg border border-white/10 font-mono">
+        <a href="index.html" class="px-3 py-1.5 text-[11px] uppercase text-slate-400 hover:text-white transition">
+          🗞️ Newspaper
+        </a>
+        <a href="vyapaarflow.html" class="px-3 py-1.5 text-[11px] uppercase text-slate-400 hover:text-white transition">
+          ⚡ VyapaarFlow AI
+        </a>
+        <a href="telemetry.html" class="px-3 py-1.5 text-[11px] uppercase font-bold bg-[#00F0FF] text-black rounded transition">
+          📊 Telemetry V3
+        </a>
+        <a href="whitepaper.html" class="px-3 py-1.5 text-[11px] uppercase text-slate-400 hover:text-white transition">
+          📄 White Paper
+        </a>
+        <button onclick="openPopupModal()" class="px-3 py-1.5 text-[11px] uppercase font-bold text-[#FF007F] hover:bg-[#FF007F]/10 rounded transition">
+          💎 Offers & Pricing
+        </button>
+      </nav>
+
+      <!-- RIGHT ACTION BUTTONS -->
+      <div class="hidden md:flex items-center gap-2 font-mono">
+        <a href="https://vyapai.in/" target="_blank" class="px-3 py-1.5 bg-[#00F0FF] text-black text-[11px] uppercase font-bold rounded hover:bg-cyan-300 transition">
+          VYAPAI.IN
+        </a>
+        <a href="https://netra-crm-1.netlify.app/" target="_blank" class="px-3 py-1.5 bg-black border border-white/20 text-white text-[11px] uppercase rounded hover:bg-slate-900 transition">
+          NETRA CRM
+        </a>
+        <a href="https://wa.me/919119993389" target="_blank" class="px-3 py-1.5 bg-[#25D366] text-white text-[11px] uppercase font-bold rounded hover:bg-emerald-500 transition">
+          💬 WHATSAPP
+        </a>
+      </div>
+
+      <!-- MOBILE HAMBURGER TOGGLE -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden p-2 border border-white/20 rounded bg-slate-900 text-white hover:bg-slate-800 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#030308] px-4 py-4 space-y-2 font-mono">
+      <a href="index.html" class="block px-4 py-2.5 text-xs uppercase font-semibold text-slate-300 bg-slate-900 rounded">
+        🗞️ Newspaper Edition
+      </a>
+      <a href="vyapaarflow.html" class="block px-4 py-2.5 text-xs uppercase font-semibold text-slate-300 bg-slate-900 rounded">
+        ⚡ VyapaarFlow AI Infographic
+      </a>
+      <a href="telemetry.html" class="block px-4 py-2.5 text-xs uppercase font-bold bg-[#00F0FF] text-black rounded">
+        📊 Autonomous Telemetry V3 (Current)
+      </a>
+      <a href="whitepaper.html" class="block px-4 py-2.5 text-xs uppercase font-semibold text-slate-300 bg-slate-900 rounded">
+        📄 Hindi-First White Paper 2026
+      </a>
+      <button onclick="openPopupModal(); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 text-xs uppercase font-bold text-[#FF007F] bg-[#FF007F]/10 rounded border border-[#FF007F]/30">
+        💎 View Special Offers & Pricing
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO HEADER -->
+  <header class="text-center pt-12 pb-8 px-4 max-w-5xl mx-auto">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-bold font-mono mb-4 uppercase tracking-widest">
+      <span class="live-indicator"></span> Autonomous Command Center Engaged
+    </div>
+    <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight tracking-tight">
+      Bharat's <span class="text-gradient">MSME Engine</span>
+    </h1>
+    <p class="text-base md:text-lg text-slate-400 max-w-3xl mx-auto font-light">
+      Live monitoring for Nava-Netra Neural OS. Real-time metrics for ₹89 Kirana SaaS adoption, Awadhi/Bhojpuri NLP latency, and automated government compliance.
+    </p>
+  </header>
+
+  <!-- MAIN TELEMETRY CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 md:px-8 space-y-12 pb-20">
+
+    <!-- METRICS OVERVIEW & LIVE COUNTERS -->
+    <section class="glass-card p-6 md:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono">
+        <div class="p-4 bg-black/40 border border-white/10 rounded-xl">
+          <div class="text-xs uppercase text-slate-400">Total Addressable MSMEs</div>
+          <div class="text-3xl font-bold text-white mt-1">60,000,000</div>
+          <div class="text-[10px] text-slate-500 mt-1">India MSME Directory</div>
+        </div>
+        <div class="p-4 bg-black/40 border border-[#00F0FF]/40 rounded-xl shadow-[inset_0_0_15px_rgba(0,240,255,0.1)]">
+          <div class="text-xs uppercase text-[#00F0FF] font-bold">Active Live Nodes</div>
+          <div id="liveUserCount" class="text-3xl font-bold text-[#00F0FF] mt-1">1,204,500</div>
+          <div class="text-[10px] text-[#00F0FF]/70 mt-1">Updating Real-time</div>
+        </div>
+        <div class="p-4 bg-black/40 border border-white/10 rounded-xl">
+          <div class="text-xs uppercase text-slate-400">SaaS MRR (₹89/mo Base)</div>
+          <div id="liveMrr" class="text-3xl font-bold text-[#FFB300] mt-1">₹107,200,500</div>
+          <div class="text-[10px] text-[#FFB300]/70 mt-1">+24% MoM Velocity</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS GRID -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- CHART 1: REAL-TIME CONVERSION VELOCITY -->
+      <div class="glass-card p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-bold text-white font-mono">Market Velocity (Orders / min)</h3>
+          <span class="text-xs font-mono text-[#00F0FF] bg-[#00F0FF]/10 px-2 py-0.5 rounded border border-[#00F0FF]/30">LIVE 42ms</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="velocityChart"></canvas>
+        </div>
+      </div>
+
+      <!-- CHART 2: REGIONAL NLP LATENCY -->
+      <div class="glass-card p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-bold text-white font-mono">Dialect STT Latency (ms)</h3>
+          <span class="text-xs font-mono text-[#FF007F] bg-[#FF007F]/10 px-2 py-0.5 rounded border border-[#FF007F]/30">Sarvam + Bhashini</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="nlpLatencyChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- LIVE TERMINAL FEED -->
+    <section class="glass-card p-6">
+      <div class="flex justify-between items-center mb-4 border-b border-white/10 pb-3 font-mono">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#00F0FF] animate-ping"></span>
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider">Autonomous Terminal Event Stream</h3>
+        </div>
+        <span class="text-xs text-slate-500">LUCKNOW NODE LOGS</span>
+      </div>
+
+      <div id="terminal-feed" class="bg-[#020205] border border-[#00F0FF]/30 p-4 rounded-xl font-mono text-xs text-[#00F0FF] space-y-2 h-[220px] overflow-y-auto leading-relaxed shadow-inner">
+        <div>[09:42:11] LUCKNOW NODE: New lead • Kirana Store • Alambagh • ₹1,200 order intent</div>
+        <div>[09:42:14] STT: Awadhi voice query parsed • "चीनी का भाव?" • 38ms latency</div>
+        <div>[09:42:18] NETRA CRM: Customer Rajesh Kumar • Repeat purchase probability 73%</div>
+        <div>[09:42:22] VYAPAI: Order #2847 created • QR scan • ₹450 • UPI Verified</div>
+        <div>[09:42:27] KANOON GPT: GST filing reminder dispatched to 12 MSMEs</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 pt-12 pb-8 border-t border-slate-800">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 text-xs font-mono">
+      <div>
+        <div class="font-blackletter text-lg font-bold text-white mb-3">SUDARSHAN AI LABS</div>
+        <p class="text-slate-400 leading-relaxed">Autonomous AI Infrastructure for Bharat. Gomti Nagar, Lucknow, UP.</p>
+      </div>
+      <div>
+        <div class="font-bold uppercase text-[#00F0FF] mb-3">Pages</div>
+        <ul class="space-y-2">
+          <li><a href="index.html" class="hover:text-white">🗞️ Newspaper Edition</a></li>
+          <li><a href="vyapaarflow.html" class="hover:text-white">⚡ VyapaarFlow AI</a></li>
+          <li><a href="telemetry.html" class="hover:text-white text-white font-bold">📊 Telemetry V3</a></li>
+          <li><a href="whitepaper.html" class="hover:text-white">📄 White Paper</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-bold uppercase text-[#FF007F] mb-3">Platforms</div>
+        <ul class="space-y-2">
+          <li><a href="https://vyapai.in/" target="_blank" class="hover:text-white">Vyapai.in</a></li>
+          <li><a href="https://netra-crm-1.netlify.app/" target="_blank" class="hover:text-white">Netra CRM</a></li>
+          <li><a href="https://wa.me/919119993389" target="_blank" class="hover:text-white">WhatsApp Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-bold uppercase text-[#FFB300] mb-3">HQ Contact</div>
+        <p>Lucknow HQ • WhatsApp: +91 91199 93389</p>
+      </div>
+    </div>
+    <div class="text-center text-[10px] text-slate-600 font-mono uppercase tracking-widest border-t border-slate-900 pt-6">
+      © 2026 SUDARSHAN AI LABS • MADE IN LUCKNOW FOR BHARAT 🇮🇳
+    </div>
+  </footer>
+
+  <!-- POPUP MODAL WIDGET (10 SECOND AUTO TRIGGER) -->
+  <div id="popup-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-3 md:p-6 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="relative w-full max-w-5xl bg-[#080414] border border-purple-500/30 rounded-2xl p-4 md:p-8 shadow-2xl text-white max-h-[90vh] overflow-y-auto">
+      <button onclick="closePopupModal()" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="text-center mb-6 font-mono">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold mb-2 border border-purple-500/30">
+          ✨ SPECIAL EXCLUSIVE OFFER • TELEMETRY V3
+        </div>
+        <h2 class="text-2xl md:text-4xl font-black text-gradient">Vyapaar Ka AI Yug: Special Pricing Plans</h2>
+      </div>
+      <div class="swiper-container my-2">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide p-2">
+            <div class="glowing-card p-6 flex flex-col h-full rounded-xl">
+              <div class="text-xs font-mono font-bold text-purple-400 mb-1">STARTER PACK</div>
+              <h3 class="text-2xl font-bold mb-2">🌱 Digital Foundation</h3>
+              <div class="mb-4"><span class="text-4xl font-black">₹1,500</span><span class="text-xs text-gray-400">/mo</span></div>
+              <a href="https://wa.me/919119993389" target="_blank" class="w-full text-center py-3 bg-purple-600 text-white font-bold rounded-lg block text-xs uppercase">Claim Offer</a>
+            </div>
+          </div>
+          <div class="swiper-slide p-2">
+            <div class="glowing-card p-6 flex flex-col h-full rounded-xl border-2 border-indigo-500">
+              <div class="text-xs font-mono font-bold text-indigo-400 mb-1">GROWTH PACK</div>
+              <h3 class="text-2xl font-bold mb-2">🚀 AI Growth Surge</h3>
+              <div class="mb-4"><span class="text-4xl font-black">₹3,500</span><span class="text-xs text-gray-400">/mo</span></div>
+              <a href="https://wa.me/919119993389" target="_blank" class="w-full text-center py-3 bg-indigo-600 text-white font-bold rounded-lg block text-xs uppercase">Get Started</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+  <!-- TELEMETRY SCRIPT -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // Velocity Chart
+      const ctx1 = document.getElementById('velocityChart').getContext('2d');
+      new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels: ['09:00', '09:10', '09:20', '09:30', '09:40', '09:50'],
+          datasets: [{
+            label: 'Orders / min',
+            data: [45, 68, 82, 95, 112, 127],
+            borderColor: '#00F0FF',
+            backgroundColor: 'rgba(0, 240, 255, 0.1)',
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+            x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+          }
+        }
+      });
+
+      // Latency Chart
+      const ctx2 = document.getElementById('nlpLatencyChart').getContext('2d');
+      new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: ['Awadhi', 'Bhojpuri', 'Hindi', 'Braj'],
+          datasets: [{
+            label: 'Latency (ms)',
+            data: [38, 42, 31, 45],
+            backgroundColor: ['#00F0FF', '#FF007F', '#FFB300', '#34d399']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+            x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+          }
+        }
+      });
+
+      // Simulated terminal log append
+      const feed = document.getElementById('terminal-feed');
+      const sampleLogs = [
+        '[09:42:35] SARVAM: Awadhi voice note parsed in 36ms • Intent: STOCK_REORDER',
+        '[09:42:40] NETRA: Sent automatic payment receipt via WhatsApp to customer #98390',
+        '[09:42:45] DPIIT: Portal sync completed for Gomti Nagar start-up node #421'
+      ];
+      let logIndex = 0;
+      setInterval(() => {
+        if (feed && sampleLogs[logIndex]) {
+          const div = document.createElement('div');
+          div.textContent = sampleLogs[logIndex];
+          feed.appendChild(div);
+          feed.scrollTop = feed.scrollHeight;
+          logIndex = (logIndex + 1) % sampleLogs.length;
+        }
+      }, 4000);
+
+      // Auto trigger popup modal after 10s
+      setTimeout(openPopupModal, 10000);
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    let modalSwiper = null;
+    function openPopupModal() {
+      const modal = document.getElementById('popup-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100');
+      if (!modalSwiper) {
+        modalSwiper = new Swiper('.swiper-container', {
+          loop: true, slidesPerView: 1, spaceBetween: 16, breakpoints: { 640: { slidesPerView: 2 } }
+        });
+      }
+    }
+
+    function closePopupModal() {
+      const modal = document.getElementById('popup-modal');
+      modal.classList.remove('opacity-100');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+  </script>
+</body>
+</html>
