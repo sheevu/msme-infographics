@@ -118,22 +118,22 @@
         </div>
       </a>
 
-      <!-- DESKTOP NAV LINKS -->
-      <nav class="hidden lg:flex items-center gap-1 bg-[#f4efe3] p-1 rounded-lg border border-[#d6d0c0]">
-        <a href="index.html" class="px-3 py-1.5 text-[11px] font-mono2 tracking-wider uppercase font-bold bg-[#1a1a1a] text-[#fefcf5] rounded transition">
+      <!-- DESKTOP NAV LINKS WITH PAGE BUTTONS -->
+      <nav class="hidden lg:flex items-center gap-1.5 bg-[#f4efe3] p-1.5 rounded-lg border border-[#d6d0c0]">
+        <a href="index.html" class="px-3.5 py-2 text-[11px] font-mono2 tracking-wider uppercase font-bold bg-[#1a1a1a] text-[#fefcf5] rounded shadow-sm transition">
           🗞️ Newspaper
         </a>
-        <a href="vyapaarflow.html" class="px-3 py-1.5 text-[11px] font-mono2 tracking-wider uppercase font-medium text-[#1a1a1a] hover:bg-[#1a1a1a]/10 rounded transition">
+        <a href="vyapaarflow.html" class="px-3.5 py-2 text-[11px] font-mono2 tracking-wider uppercase font-bold text-slate-800 bg-cyan-100 hover:bg-cyan-200 border border-cyan-300 rounded transition flex items-center gap-1">
           ⚡ VyapaarFlow AI
         </a>
-        <a href="telemetry.html" class="px-3 py-1.5 text-[11px] font-mono2 tracking-wider uppercase font-medium text-[#1a1a1a] hover:bg-[#1a1a1a]/10 rounded transition">
+        <a href="telemetry.html" class="px-3.5 py-2 text-[11px] font-mono2 tracking-wider uppercase font-bold text-emerald-950 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 rounded transition flex items-center gap-1">
           📊 Telemetry V3
         </a>
-        <a href="whitepaper.html" class="px-3 py-1.5 text-[11px] font-mono2 tracking-wider uppercase font-medium text-[#1a1a1a] hover:bg-[#1a1a1a]/10 rounded transition">
+        <a href="whitepaper.html" class="px-3.5 py-2 text-[11px] font-mono2 tracking-wider uppercase font-bold text-indigo-950 bg-indigo-100 hover:bg-indigo-200 border border-indigo-300 rounded transition flex items-center gap-1">
           📄 White Paper
         </a>
-        <button onclick="openPopupModal()" class="px-3 py-1.5 text-[11px] font-mono2 tracking-wider uppercase font-bold text-[#6C63FF] hover:bg-[#6C63FF]/10 rounded transition flex items-center gap-1">
-          💎 Offers & Pricing
+        <button onclick="openPopupModal()" class="px-3.5 py-2 text-[11px] font-mono2 tracking-wider uppercase font-bold text-purple-900 bg-purple-100 hover:bg-purple-200 border border-purple-300 rounded transition flex items-center gap-1">
+          💎 Pricing & Offers
         </button>
       </nav>
 
@@ -160,19 +160,22 @@
     <!-- MOBILE MENU DRAWER -->
     <div id="mobile-menu" class="hidden lg:hidden border-t border-[#d6d0c0] bg-[#fefcf5] px-4 py-4 space-y-2">
       <a href="index.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-bold bg-[#1a1a1a] text-white rounded">
-        🗞️ Newspaper Edition (Current)
+        🗞️ Newspaper Edition (Main Site)
       </a>
-      <a href="vyapaarflow.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-semibold text-[#1a1a1a] bg-[#f4efe3] hover:bg-[#1a1a1a] hover:text-white rounded transition">
+      <a href="vyapaarflow.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-bold text-slate-900 bg-cyan-100 hover:bg-cyan-200 rounded transition border border-cyan-300">
         ⚡ VyapaarFlow AI Infographic
       </a>
-      <a href="telemetry.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-semibold text-[#1a1a1a] bg-[#f4efe3] hover:bg-[#1a1a1a] hover:text-white rounded transition">
+      <a href="telemetry.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-bold text-emerald-950 bg-emerald-100 hover:bg-emerald-200 rounded transition border border-emerald-300">
         📊 Autonomous Telemetry V3
       </a>
-      <a href="whitepaper.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-semibold text-[#1a1a1a] bg-[#f4efe3] hover:bg-[#1a1a1a] hover:text-white rounded transition">
+      <a href="whitepaper.html" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-bold text-indigo-950 bg-indigo-100 hover:bg-indigo-200 rounded transition border border-indigo-300">
         📄 Hindi-First White Paper 2026
       </a>
+      <a href="1-POPUP/index.html" target="_blank" class="block px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-bold text-purple-950 bg-purple-100 hover:bg-purple-200 rounded transition border border-purple-300">
+        💎 Pricing & Offers Widget Page
+      </a>
       <button onclick="openPopupModal(); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 text-xs font-mono2 tracking-wider uppercase font-bold text-[#6C63FF] bg-[#6C63FF]/10 rounded border border-[#6C63FF]/30">
-        💎 View Special Offers & Pricing
+        ✨ Open Interactive Pricing Modal
       </button>
       <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[#d6d0c0]">
         <a href="https://vyapai.in/" target="_blank" class="py-2 text-center bg-[#6C63FF] text-white text-[10px] font-mono2 rounded">VYAPAI</a>
@@ -200,10 +203,62 @@
         <span>Lucknow Edition | Vol 1 No 1 | Price ₹89</span>
       </div>
     </div>
+
+    <!-- PROMINENT FEATURED PAGE BUTTONS BAR -->
+    <div class="my-4 p-3 bg-[#1a1a1a] text-[#fefcf5] rounded-xl shadow-lg border border-[#333]">
+      <div class="text-center font-mono2 text-[10px] tracking-widest uppercase opacity-70 mb-2 font-bold text-[#00d1ff]">
+        🚀 EXPLORE SUDARSHAN AI PLATFORM PAGES & SUITE
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono2 text-xs">
+        <a href="vyapaarflow.html" class="flex items-center justify-between p-3 bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 rounded-lg transition group">
+          <div class="flex items-center gap-2">
+            <span class="text-base">⚡</span>
+            <div>
+              <div class="font-bold">VyapaarFlow AI</div>
+              <div class="text-[9px] opacity-70">Interactive Infographic</div>
+            </div>
+          </div>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+
+        <a href="telemetry.html" class="flex items-center justify-between p-3 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 rounded-lg transition group">
+          <div class="flex items-center gap-2">
+            <span class="text-base">📊</span>
+            <div>
+              <div class="font-bold">Telemetry V3</div>
+              <div class="text-[9px] opacity-70">Live MSME Metrics</div>
+            </div>
+          </div>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+
+        <a href="whitepaper.html" class="flex items-center justify-between p-3 bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-500/40 text-indigo-300 rounded-lg transition group">
+          <div class="flex items-center gap-2">
+            <span class="text-base">📄</span>
+            <div>
+              <div class="font-bold">White Paper 2026</div>
+              <div class="text-[9px] opacity-70">Hindi-First Strategy</div>
+            </div>
+          </div>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+
+        <a href="1-POPUP/index.html" target="_blank" class="flex items-center justify-between p-3 bg-purple-950/80 hover:bg-purple-900 border border-purple-500/40 text-purple-300 rounded-lg transition group">
+          <div class="flex items-center gap-2">
+            <span class="text-base">💎</span>
+            <div>
+              <div class="font-bold">Pricing & Offers</div>
+              <div class="text-[9px] opacity-70">Popup Widget Page</div>
+            </div>
+          </div>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+      </div>
+    </div>
   </div>
 
   <!-- MAIN NEWSPAPER CONTENT CONTAINER -->
-  <main class="max-w-[1400px] mx-auto px-3 md:px-6 py-6">
+  <main class="max-w-[1400px] mx-auto px-3 md:px-6 py-4">
     
     <!-- PAGE CONTROLS & THUMBNAILS NAV -->
     <div class="flex flex-wrap justify-between items-center mb-4 gap-2 font-mono2 text-[11px] tracking-wider uppercase bg-[#f4efe3] p-3 rounded border border-[#d6d0c0]">
@@ -274,6 +329,49 @@
             <p class="font-hindi text-[15px] md:text-[18px] mt-3 opacity-90 max-w-3xl mx-auto leading-[1.6]">
               आपका व्यापार, हमारी डिजिटल क्रांति। AI-पावर्ड मार्केटिंग जो समझे भारत की नब्ज। किराना से कारखाना तक - हर MSME की ग्रोथ पार्टनर।
             </p>
+          </div>
+
+          <!-- DEDICATED PLATFORM LINKS SHOWCASE BOX -->
+          <div class="my-6 p-4 bg-[#f4efe3] border-2 border-[#1a1a1a] rounded-xl font-mono2">
+            <div class="font-mono2 text-xs font-bold uppercase tracking-wider text-[#1a1a1a] mb-3 flex items-center justify-between">
+              <span>🌟 OFFICIAL PLATFORM PAGES DIRECT LINKS</span>
+              <span class="text-[10px] bg-[#1a1a1a] text-white px-2 py-0.5 rounded">VERIFIED SUITE</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              
+              <a href="vyapaarflow.html" class="p-3 bg-white border border-[#1a1a1a] rounded-lg flex justify-between items-center hover:bg-cyan-50 transition group">
+                <div>
+                  <div class="font-bold text-slate-900">⚡ VyapaarFlow AI Infographic</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">https://sudarshan-widget-july2026.pages.dev/vyapaarflow.html</div>
+                </div>
+                <span class="font-bold text-cyan-700 group-hover:translate-x-1 transition-transform">OPEN →</span>
+              </a>
+
+              <a href="telemetry.html" class="p-3 bg-white border border-[#1a1a1a] rounded-lg flex justify-between items-center hover:bg-emerald-50 transition group">
+                <div>
+                  <div class="font-bold text-slate-900">📊 Autonomous Telemetry V3</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">https://sudarshan-widget-july2026.pages.dev/telemetry.html</div>
+                </div>
+                <span class="font-bold text-emerald-700 group-hover:translate-x-1 transition-transform">OPEN →</span>
+              </a>
+
+              <a href="whitepaper.html" class="p-3 bg-white border border-[#1a1a1a] rounded-lg flex justify-between items-center hover:bg-indigo-50 transition group">
+                <div>
+                  <div class="font-bold text-slate-900">📄 Hindi-First White Paper</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">https://sudarshan-widget-july2026.pages.dev/whitepaper.html</div>
+                </div>
+                <span class="font-bold text-indigo-700 group-hover:translate-x-1 transition-transform">OPEN →</span>
+              </a>
+
+              <a href="1-POPUP/index.html" target="_blank" class="p-3 bg-white border border-[#1a1a1a] rounded-lg flex justify-between items-center hover:bg-purple-50 transition group">
+                <div>
+                  <div class="font-bold text-slate-900">💎 Pricing & Offers Popup Widget</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">https://sudarshan-widget-july2026.pages.dev/1-POPUP/index.html</div>
+                </div>
+                <span class="font-bold text-purple-700 group-hover:translate-x-1 transition-transform">OPEN →</span>
+              </a>
+
+            </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-8">
@@ -495,13 +593,14 @@
 
       <!-- COL 2: PAGES -->
       <div>
-        <div class="font-mono2 text-xs font-bold uppercase tracking-widest text-[#6C63FF] mb-3">Site Pages</div>
+        <div class="font-mono2 text-xs font-bold uppercase tracking-widest text-[#6C63FF] mb-3">Site Pages & Apps</div>
         <ul class="space-y-2 font-mono2 text-xs text-gray-300">
-          <li><a href="index.html" class="hover:text-white transition">🗞️ Newspaper Edition</a></li>
+          <li><a href="index.html" class="hover:text-white transition">🗞️ Newspaper Edition (Main Site)</a></li>
           <li><a href="vyapaarflow.html" class="hover:text-white transition">⚡ VyapaarFlow AI Infographic</a></li>
           <li><a href="telemetry.html" class="hover:text-white transition">📊 Autonomous Telemetry V3</a></li>
           <li><a href="whitepaper.html" class="hover:text-white transition">📄 Hindi-First White Paper</a></li>
-          <li><button onclick="openPopupModal()" class="text-[#6C63FF] font-bold hover:underline">💎 Offers & Pricing Modal</button></li>
+          <li><a href="1-POPUP/index.html" target="_blank" class="hover:text-white transition">💎 Offers & Pricing Popup Widget Page</a></li>
+          <li><button onclick="openPopupModal()" class="text-[#6C63FF] font-bold hover:underline">✨ Open Pricing Modal</button></li>
         </ul>
       </div>
 
