@@ -9,7 +9,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- Tailwind & Chart.js -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -89,21 +89,21 @@
       </a>
 
       <!-- DESKTOP NAV LINKS -->
-      <nav class="hidden lg:flex items-center gap-1 bg-black/60 p-1 rounded-lg border border-white/10 font-mono">
-        <a href="index.html" class="px-3 py-1.5 text-[11px] uppercase text-slate-400 hover:text-white transition">
+      <nav class="hidden lg:flex items-center gap-1 bg-black/60 p-1.5 rounded-lg border border-white/10 font-mono">
+        <a href="index.html" class="px-3.5 py-2 text-[11px] uppercase text-slate-400 hover:text-white transition">
           🗞️ Newspaper
         </a>
-        <a href="vyapaarflow.html" class="px-3 py-1.5 text-[11px] uppercase text-slate-400 hover:text-white transition">
+        <a href="vyapaarflow.html" class="px-3.5 py-2 text-[11px] uppercase text-slate-400 hover:text-white transition">
           ⚡ VyapaarFlow AI
         </a>
-        <a href="telemetry.html" class="px-3 py-1.5 text-[11px] uppercase font-bold bg-[#00F0FF] text-black rounded transition">
+        <a href="telemetry.html" class="px-3.5 py-2 text-[11px] uppercase font-bold bg-[#00F0FF] text-black rounded transition">
           📊 Telemetry V3
         </a>
-        <a href="whitepaper.html" class="px-3 py-1.5 text-[11px] uppercase text-slate-400 hover:text-white transition">
+        <a href="whitepaper.html" class="px-3.5 py-2 text-[11px] uppercase text-slate-400 hover:text-white transition">
           📄 White Paper
         </a>
-        <button onclick="openPopupModal()" class="px-3 py-1.5 text-[11px] uppercase font-bold text-[#FF007F] hover:bg-[#FF007F]/10 rounded transition">
-          💎 Offers & Pricing
+        <button onclick="openPopupModal()" class="px-3.5 py-2 text-[11px] uppercase font-bold text-[#FF007F] hover:bg-[#FF007F]/10 rounded transition">
+          💎 Pricing & Offers
         </button>
       </nav>
 
@@ -140,14 +140,17 @@
       <a href="whitepaper.html" class="block px-4 py-2.5 text-xs uppercase font-semibold text-slate-300 bg-slate-900 rounded">
         📄 Hindi-First White Paper 2026
       </a>
+      <a href="1-POPUP/index.html" target="_blank" class="block px-4 py-2.5 text-xs uppercase font-bold text-purple-300 bg-purple-900/30 rounded border border-purple-500/30">
+        💎 Pricing & Offers Popup Widget Page
+      </a>
       <button onclick="openPopupModal(); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 text-xs uppercase font-bold text-[#FF007F] bg-[#FF007F]/10 rounded border border-[#FF007F]/30">
-        💎 View Special Offers & Pricing
+        ✨ Open Interactive Pricing Modal
       </button>
     </div>
   </header>
 
   <!-- HERO HEADER -->
-  <header class="text-center pt-12 pb-8 px-4 max-w-5xl mx-auto">
+  <header class="text-center pt-10 pb-6 px-4 max-w-5xl mx-auto">
     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-bold font-mono mb-4 uppercase tracking-widest">
       <span class="live-indicator"></span> Autonomous Command Center Engaged
     </div>
@@ -157,6 +160,58 @@
     <p class="text-base md:text-lg text-slate-400 max-w-3xl mx-auto font-light">
       Live monitoring for Nava-Netra Neural OS. Real-time metrics for ₹89 Kirana SaaS adoption, Awadhi/Bhojpuri NLP latency, and automated government compliance.
     </p>
+
+    <!-- PROMINENT FEATURED PAGE BUTTONS BAR -->
+    <div class="my-8 max-w-5xl mx-auto p-3 bg-[#0a0a15] text-white rounded-xl shadow-xl border border-white/10 font-mono">
+      <div class="text-center text-[10px] tracking-widest uppercase opacity-70 mb-2 font-bold text-[#00F0FF]">
+        🚀 PLATFORM PAGES QUICK ACCESS BAR
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+        <a href="index.html" class="flex items-center justify-between p-3 bg-black/60 hover:bg-slate-900 border border-white/10 text-white rounded-lg transition group">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🗞️</span>
+            <div class="text-left">
+              <div class="font-bold">Newspaper</div>
+              <div class="text-[9px] opacity-70">Main Edition</div>
+            </div>
+          </div>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+
+        <a href="vyapaarflow.html" class="flex items-center justify-between p-3 bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 rounded-lg transition group">
+          <div class="flex items-center gap-2">
+            <span class="text-base">⚡</span>
+            <div class="text-left">
+              <div class="font-bold">VyapaarFlow AI</div>
+              <div class="text-[9px] opacity-70">Infographic Page</div>
+            </div>
+          </div>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+
+        <a href="whitepaper.html" class="flex items-center justify-between p-3 bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-500/40 text-indigo-300 rounded-lg transition group">
+          <div class="flex items-center gap-2">
+            <span class="text-base">📄</span>
+            <div class="text-left">
+              <div class="font-bold">White Paper</div>
+              <div class="text-[9px] opacity-70">Hindi-First Strategy</div>
+            </div>
+          </div>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+
+        <a href="1-POPUP/index.html" target="_blank" class="flex items-center justify-between p-3 bg-purple-950/80 hover:bg-purple-900 border border-purple-500/40 text-purple-300 rounded-lg transition group">
+          <div class="flex items-center gap-2">
+            <span class="text-base">💎</span>
+            <div class="text-left">
+              <div class="font-bold">Pricing & Offers</div>
+              <div class="text-[9px] opacity-70">Popup Widget Page</div>
+            </div>
+          </div>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+      </div>
+    </div>
   </header>
 
   <!-- MAIN TELEMETRY CONTENT -->
@@ -239,12 +294,13 @@
         <p class="text-slate-400 leading-relaxed">Autonomous AI Infrastructure for Bharat. Gomti Nagar, Lucknow, UP.</p>
       </div>
       <div>
-        <div class="font-bold uppercase text-[#00F0FF] mb-3">Pages</div>
+        <div class="font-bold uppercase text-[#00F0FF] mb-3">Pages & Suite</div>
         <ul class="space-y-2">
-          <li><a href="index.html" class="hover:text-white">🗞️ Newspaper Edition</a></li>
+          <li><a href="index.html" class="hover:text-white">🗞️ Newspaper Edition (Main Site)</a></li>
           <li><a href="vyapaarflow.html" class="hover:text-white">⚡ VyapaarFlow AI</a></li>
           <li><a href="telemetry.html" class="hover:text-white text-white font-bold">📊 Telemetry V3</a></li>
           <li><a href="whitepaper.html" class="hover:text-white">📄 White Paper</a></li>
+          <li><a href="1-POPUP/index.html" target="_blank" class="hover:text-white">💎 Offers & Pricing Popup Widget Page</a></li>
         </ul>
       </div>
       <div>
