@@ -1,0 +1,28 @@
+{
+  "name": "sudarshan-ai-portfolio-vyapaarflow",
+  "version": "2.0.0",
+  "description": "Sheevum Goel x Sudarshan AI Labs VOL.02 Portfolio & VyapaarFlow AI Sovereign Co-Pilot Suite",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -s . -l 3000",
+    "dev": "serve -s . -l 3000",
+    "serve": "serve -s . -l 3000",
+    "build": "echo \"Build completed: static site ready for deployment.\"",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d ."
+  },
+  "keywords": [
+    "sudarshan-ai",
+    "vyapaarflow-ai",
+    "msme",
+    "portfolio",
+    "gemini-ai",
+    "github-pages"
+  ],
+  "author": "Sheevum Goel <sudarshan-ai-labs>",
+  "license": "MIT",
+  "devDependencies": {
+    "gh-pages": "^6.3.0",
+    "serve": "^14.2.6"
+  }
+}
