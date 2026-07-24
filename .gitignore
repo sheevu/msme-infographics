@@ -17,3 +17,7 @@ Thumbs.db
 # IDE & Editor settings
 .vscode/
 .idea/
+
+# Wrangler & Build Artifacts
+.wrangler/
+little-hat-*/
