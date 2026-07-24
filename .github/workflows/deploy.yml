@@ -24,4 +24,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           wranglerVersion: "3.90.0"
-          command: pages deploy . --project-name=urlslug
+          command: pages deploy . --project-name=widgets-pricing-plan-2026
